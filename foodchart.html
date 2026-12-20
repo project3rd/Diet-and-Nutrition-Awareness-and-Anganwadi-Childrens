@@ -1,0 +1,407 @@
+\<!DOCTYPE html>
+
+\<html lang="en">
+
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+\<title>Healthy Food Chart | Anganwadi\</title>
+
+\<link href="[https://fonts.googleapis.com/css2?family=Poppins\:wght@400;500;600;700&family=Noto+Sans+Kannada\:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Poppins\:wght@400;500;600;700\&family=Noto+Sans+Kannada\:wght@400;500;600;700\&display=swap)" rel="stylesheet">
+
+\<style>
+
+[hidden] {
+&#x20;   display: none !important;
+}
+
+\* {
+&#x20;   box-sizing: border-box;
+}
+
+body {
+&#x20;   margin: 0;
+&#x20;   font-family: 'Poppins', sans-serif;
+&#x20;   background: #faf8ef;
+&#x20;   color: #405548;
+}
+
+.language-box {
+&#x20;   display: flex;
+&#x20;   justify-content: flex-end;
+&#x20;   align-items: center;
+&#x20;   gap: 10px;
+&#x20;   padding: 15px 30px;
+}
+
+.language-box button {
+&#x20;   padding: 9px 17px;
+&#x20;   border: 1px solid #285c40;
+&#x20;   border-radius: 7px;
+&#x20;   background: white;
+&#x20;   color: #285c40;
+&#x20;   cursor: pointer;
+&#x20;   font-family: inherit;
+}
+
+.language-box button.active {
+&#x20;   background: #285c40;
+&#x20;   color: white;
+}
+
+.foodchart-header {
+&#x20;   background: linear-gradient(120deg, #285c40, #78a878);
+&#x20;   color: white;
+&#x20;   text-align: center;
+&#x20;   padding: 35px 15px;
+}
+
+.foodchart-header h1 {
+&#x20;   margin: 0 0 10px;
+&#x20;   font-size: 32px;
+}
+
+.foodchart-header p {
+&#x20;   margin: 0;
+}
+
+.foodchart-nav {
+&#x20;   background: #285c40;
+&#x20;   padding: 15px;
+&#x20;   text-align: center;
+}
+
+.foodchart-nav a {
+&#x20;   color: white;
+&#x20;   text-decoration: none;
+&#x20;   margin: 0 15px;
+&#x20;   font-weight: 600;
+}
+
+.foodchart-container {
+&#x20;   max-width: 1100px;
+&#x20;   margin: 35px auto;
+&#x20;   padding: 20px;
+}
+
+.foodchart-intro {
+&#x20;   text-align: center;
+&#x20;   margin-bottom: 30px;
+&#x20;   line-height: 1.8;
+}
+
+.foodchart-intro h2 {
+&#x20;   color: #285c40;
+}
+
+.food-category {
+&#x20;   background: #f1f6ec;
+&#x20;   padding: 22px;
+&#x20;   margin: 22px 0;
+&#x20;   border-radius: 14px;
+&#x20;   border-left: 5px solid #78a878;
+}
+
+.food-category h2 {
+&#x20;   color: #285c40;
+&#x20;   margin-top: 0;
+&#x20;   margin-bottom: 18px;
+}
+
+.food-items {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(3, 1fr);
+&#x20;   gap: 18px 30px;
+&#x20;   padding: 10px 20px;
+}
+
+.food-item {
+&#x20;   background: transparent;
+&#x20;   border: none;
+&#x20;   border-radius: 0;
+&#x20;   padding: 8px;
+&#x20;   text-align: left;
+&#x20;   display: flex;
+&#x20;   align-items: center;
+&#x20;   gap: 12px;
+}
+
+.food-icon {
+&#x20;   font-size: 24px;
+&#x20;   margin: 0;
+&#x20;   flex-shrink: 0;
+}
+
+.food-item p {
+&#x20;   margin: 0;
+&#x20;   line-height: 1.6;
+}
+
+.download-section {
+&#x20;   text-align: center;
+&#x20;   margin: 35px 0;
+}
+
+.download-btn {
+&#x20;   background: #285c40;
+&#x20;   color: white;
+&#x20;   padding: 14px 25px;
+&#x20;   border: none;
+&#x20;   border-radius: 8px;
+&#x20;   cursor: pointer;
+&#x20;   font-size: 15px;
+&#x20;   font-family: inherit;
+}
+
+.download-btn\:hover {
+&#x20;   background: #19452d;
+}
+
+.foodchart-footer {
+&#x20;   background: #285c40;
+&#x20;   color: white;
+&#x20;   text-align: center;
+&#x20;   padding: 22px;
+}
+
+@media(max-width: 700px) {
+&#x20;   .food-items {
+&#x20;       grid-template-columns: repeat(2, 1fr);
+&#x20;   }
+
+&#x20;   .foodchart-nav a {
+&#x20;       display: inline-block;
+&#x20;       margin: 7px;
+&#x20;   }
+}
+
+@media(max-width: 450px) {
+&#x20;   .food-items {
+&#x20;       grid-template-columns: 1fr;
+&#x20;   }
+
+&#x20;   .foodchart-container {
+&#x20;       padding: 12px;
+&#x20;   }
+
+&#x20;   .language-box {
+&#x20;       padding: 10px;
+&#x20;   }
+}
+
+@media print {
+
+&#x20;   @page {
+&#x20;       size: A4;
+&#x20;       margin: 12mm;
+&#x20;   }
+
+&#x20;   .language-box,
+&#x20;   .foodchart-nav,
+&#x20;   .download-section,
+&#x20;   .foodchart-footer {
+&#x20;       display: none !important;
+&#x20;   }
+
+&#x20;   body {
+&#x20;       background: white;
+&#x20;   }
+
+&#x20;   .foodchart-header {
+&#x20;       background: #e6efe2 !important;
+&#x20;       color: #285c40 !important;
+&#x20;       print-color-adjust: exact;
+&#x20;   }
+
+&#x20;   .food-category,
+&#x20;   .food-item {
+&#x20;       break-inside: avoid;
+&#x20;   }
+}
+
+\</style>
+
+\</head>
+
+\<body>
+
+\<div class="language-box">
+&#x20;   \<span id="languageTitle">🌐 Language:\</span>
+&#x20;   \<button id="englishBtn" onclick="changeLanguage('en')">English\</button>
+&#x20;   \<button id="kannadaBtn" onclick="changeLanguage('kn')">ಕನ್ನಡ\</button>
+\</div>
+
+\<header class="foodchart-header">
+
+```
+<h1>
+    <span class="en">🥗 Healthy Food Chart</span>
+    <span class="kn" hidden>🥗 ಆರೋಗ್ಯಕರ ಆಹಾರ ಪಟ್ಟಿ</span>
+</h1>
+
+<p class="en">Diet and Nutrition Awareness Tool for Anganwadi Children</p>
+<p class="kn" hidden>ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಅರಿವು ಸಾಧನ</p>
+```
+
+\</header>
+
+\<nav class="foodchart-nav">
+&#x20;   \<a href="home.html">Home\</a>
+&#x20;   \<a href="weeklymenu.html">Weekly Menu\</a>
+&#x20;   \<a href="recipes.html">Healthy Recipes\</a>
+&#x20;   \<a href="calculator.html">Food Calculator\</a>
+\</nav>
+
+\<main class="foodchart-container">
+
+```
+<div class="foodchart-intro">
+
+    <h2 class="en">Nutritious Foods for Growing Children 🌱</h2>
+    <h2 class="kn" hidden>ಬೆಳೆಯುತ್ತಿರುವ ಮಕ್ಕಳಿಗೆ ಪೌಷ್ಟಿಕ ಆಹಾರ 🌱</h2>
+
+    <p class="en">Explore different foods that support children's growth, health and development.</p>
+    <p class="kn" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ ಮತ್ತು ಆರೋಗ್ಯಕ್ಕೆ ಸಹಾಯ ಮಾಡುವ ವಿವಿಧ ಆಹಾರ ಪದಾರ್ಥಗಳನ್ನು ತಿಳಿಯಿರಿ.</p>
+
+</div>
+
+<section class="food-category">
+
+    <h2>
+        <span class="en">🥛 Milk and Animal-Based Foods</span>
+        <span class="kn" hidden>🥛 ಹಾಲು ಮತ್ತು ಪ್ರಾಣಿ ಮೂಲದ ಆಹಾರಗಳು</span>
+    </h2>
+
+    <div class="food-items">
+        <div class="food-item"><span class="food-icon">🥛</span><p class="en">Milk</p><p class="kn" hidden>ಹಾಲು</p></div>
+        <div class="food-item"><span class="food-icon">🥚</span><p class="en">Boiled Egg</p><p class="kn" hidden>ಬೇಯಿಸಿದ ಮೊಟ್ಟೆ</p></div>
+        <div class="food-item"><span class="food-icon">🥣</span><p class="en">Curd</p><p class="kn" hidden>ಮೊಸರು</p></div>
+    </div>
+
+</section>
+
+<section class="food-category">
+
+    <h2>
+        <span class="en">🍌 Fruits</span>
+        <span class="kn" hidden>🍌 ಹಣ್ಣುಗಳು</span>
+    </h2>
+
+    <div class="food-items">
+        <div class="food-item"><span class="food-icon">🍌</span><p class="en">Banana</p><p class="kn" hidden>ಬಾಳೆಹಣ್ಣು</p></div>
+        <div class="food-item"><span class="food-icon">🍎</span><p class="en">Apple</p><p class="kn" hidden>ಸೇಬು</p></div>
+        <div class="food-item"><span class="food-icon">🍈</span><p class="en">Papaya</p><p class="kn" hidden>ಪಪ್ಪಾಯಿ</p></div>
+        <div class="food-item"><span class="food-icon">🍐</span><p class="en">Guava</p><p class="kn" hidden>ಪೇರಳೆ</p></div>
+        <div class="food-item"><span class="food-icon">🍊</span><p class="en">Orange</p><p class="kn" hidden>ಕಿತ್ತಳೆ</p></div>
+        <div class="food-item"><span class="food-icon">🍉</span><p class="en">Watermelon</p><p class="kn" hidden>ಕಲ್ಲಂಗಡಿ</p></div>
+        <div class="food-item"><span class="food-icon">🥭</span><p class="en">Mango</p><p class="kn" hidden>ಮಾವು</p></div>
+        <div class="food-item"><span class="food-icon">🍇</span><p class="en">Grapes</p><p class="kn" hidden>ದ್ರಾಕ್ಷಿ</p></div>
+    </div>
+
+</section>
+
+<section class="food-category">
+
+    <h2>
+        <span class="en">🌾 Cereals and Millets</span>
+        <span class="kn" hidden>🌾 ಧಾನ್ಯಗಳು ಮತ್ತು ಸಿರಿಧಾನ್ಯಗಳು</span>
+    </h2>
+
+    <div class="food-items">
+        <div class="food-item"><span class="food-icon">🍚</span><p class="en">Rice</p><p class="kn" hidden>ಅಕ್ಕಿ</p></div>
+        <div class="food-item"><span class="food-icon">🌾</span><p class="en">Wheat</p><p class="kn" hidden>ಗೋಧಿ</p></div>
+        <div class="food-item"><span class="food-icon">🌾</span><p class="en">Ragi</p><p class="kn" hidden>ರಾಗಿ</p></div>
+        <div class="food-item"><span class="food-icon">🌾</span><p class="en">Jowar</p><p class="kn" hidden>ಜೋಳ</p></div>
+        <div class="food-item"><span class="food-icon">🥣</span><p class="en">Rava</p><p class="kn" hidden>ರವೆ</p></div>
+        <div class="food-item"><span class="food-icon">🌽</span><p class="en">Maize</p><p class="kn" hidden>ಮೆಕ್ಕೆಜೋಳ</p></div>
+    </div>
+
+</section>
+
+<section class="food-category">
+
+    <h2>
+        <span class="en">🫘 Pulses and Protein Foods</span>
+        <span class="kn" hidden>🫘 ಬೇಳೆಕಾಳುಗಳು ಮತ್ತು ಪ್ರೋಟೀನ್ ಆಹಾರಗಳು</span>
+    </h2>
+
+    <div class="food-items">
+        <div class="food-item"><span class="food-icon">🫘</span><p class="en">Green Gram</p><p class="kn" hidden>ಹೆಸರು ಕಾಳು</p></div>
+        <div class="food-item"><span class="food-icon">🫘</span><p class="en">Toor Dal</p><p class="kn" hidden>ತೊಗರಿ ಬೇಳೆ</p></div>
+        <div class="food-item"><span class="food-icon">🫘</span><p class="en">Chana Dal</p><p class="kn" hidden>ಕಡಲೆ ಬೇಳೆ</p></div>
+        <div class="food-item"><span class="food-icon">🫘</span><p class="en">Moong Dal</p><p class="kn" hidden>ಹೆಸರು ಬೇಳೆ</p></div>
+        <div class="food-item"><span class="food-icon">🥜</span><p class="en">Groundnuts</p><p class="kn" hidden>ಕಡಲೆಕಾಯಿ</p></div>
+        <div class="food-item"><span class="food-icon">🌱</span><p class="en">Soya Beans</p><p class="kn" hidden>ಸೋಯಾ ಕಾಳು</p></div>
+    </div>
+
+</section>
+
+<section class="food-category">
+
+    <h2>
+        <span class="en">🥕 Vegetables and Greens</span>
+        <span class="kn" hidden>🥕 ತರಕಾರಿಗಳು ಮತ್ತು ಸೊಪ್ಪುಗಳು</span>
+    </h2>
+
+    <div class="food-items">
+        <div class="food-item"><span class="food-icon">🥕</span><p class="en">Carrot</p><p class="kn" hidden>ಕ್ಯಾರೆಟ್</p></div>
+        <div class="food-item"><span class="food-icon">🥬</span><p class="en">Spinach</p><p class="kn" hidden>ಪಾಲಕ್ ಸೊಪ್ಪು</p></div>
+        <div class="food-item"><span class="food-icon">🥒</span><p class="en">Cucumber</p><p class="kn" hidden>ಸೌತೆಕಾಯಿ</p></div>
+        <div class="food-item"><span class="food-icon">🎃</span><p class="en">Pumpkin</p><p class="kn" hidden>ಕುಂಬಳಕಾಯಿ</p></div>
+        <div class="food-item"><span class="food-icon">🫛</span><p class="en">Green Peas</p><p class="kn" hidden>ಹಸಿರು ಬಟಾಣಿ</p></div>
+        <div class="food-item"><span class="food-icon">🥦</span><p class="en">Broccoli</p><p class="kn" hidden>ಬ್ರೊಕೊಲಿ</p></div>
+        <div class="food-item"><span class="food-icon">🍅</span><p class="en">Tomato</p><p class="kn" hidden>ಟೊಮೇಟೊ</p></div>
+        <div class="food-item"><span class="food-icon">🥔</span><p class="en">Potato</p><p class="kn" hidden>ಆಲೂಗಡ್ಡೆ</p></div>
+    </div>
+
+</section>
+
+<section class="food-category">
+
+    <h2>
+        <span class="en">🥜 Other Nutritious Foods</span>
+        <span class="kn" hidden>🥜 ಇತರೆ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳು</span>
+    </h2>
+
+    <div class="food-items">
+        <div class="food-item"><span class="food-icon">🍯</span><p class="en">Jaggery</p><p class="kn" hidden>ಬೆಲ್ಲ</p></div>
+        <div class="food-item"><span class="food-icon">🌰</span><p class="en">Sesame Seeds</p><p class="kn" hidden>ಎಳ್ಳು</p></div>
+        <div class="food-item"><span class="food-icon">🥥</span><p class="en">Coconut</p><p class="kn" hidden>ತೆಂಗಿನಕಾಯಿ</p></div>
+        <div class="food-item"><span class="food-icon">🫒</span><p class="en">Cooking Oil</p><p class="kn" hidden>ಅಡುಗೆ ಎಣ್ಣೆ</p></div>
+    </div>
+
+</section>
+
+<div class="download-section">
+
+    <button class="download-btn" onclick="window.print()">
+        <span class="en">⬇ Download Food Chart as PDF</span>
+        <span class="kn" hidden>⬇ ಆಹಾರ ಪಟ್ಟಿಯನ್ನು PDF ಆಗಿ ಉಳಿಸಿ</span>
+    </button>
+
+    <p class="en">Click the button and select Save as PDF.</p>
+    <p class="kn" hidden>ಬಟನ್ ಒತ್ತಿ Save as PDF ಆಯ್ಕೆಮಾಡಿ.</p>
+
+</div>
+```
+
+\</main>
+
+\<footer class="foodchart-footer">
+
+```
+<h3>
+    <span class="en">🌱 Nutrition Care Centre</span>
+    <span class="kn" hidden>🌱 ಪೌಷ್ಟಿಕ ಆರೈಕೆ ಕೇಂದ್ರ</span>
+</h3>
+
+<p class="en">Healthy Food – Healthy Childhood 💚</p>
+<p class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಬಾಲ್ಯ 💚</p>
+```
+
+\</footer>
+
+\<script>  function changeLanguage(language) {      localStorage.setItem("selectedLanguage", language);     document.documentElement.lang = language;      document.querySelectorAll(".en").forEach(function(element) {         element.hidden = language !== "en";     });      document.querySelectorAll(".kn").forEach(function(element) {         element.hidden = language !== "kn";     });      document.getElementById("englishBtn").classList.toggle("active", language === "en");     document.getElementById("kannadaBtn").classList.toggle("active", language === "kn");      document.getElementById("languageTitle").textContent =         language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:"; }  document.addEventListener("DOMContentLoaded", function() {     const savedLanguage = localStorage.getItem("selectedLanguage") || "en";     changeLanguage(savedLanguage); });  \</script>
+
+\</body> \</html>

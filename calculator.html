@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quantity Calculator | ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: #faf7ef;
+    color: #34443a;
+    font-family: Arial, sans-serif;
+}
+
+body.kn {
+    font-family: "Noto Sans Kannada", Arial, sans-serif;
+}
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 6%;
+    background: white;
+}
+
+.language-box span {
+    font-weight: 600;
+    color: #285c40;
+}
+
+.language-box button {
+    padding: 9px 17px;
+    border: 1px solid #79a878;
+    border-radius: 25px;
+    background: #e7f0e3;
+    color: #285c40;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.language-box button.active,
+.language-box button:hover {
+    background: #285c40;
+    color: white;
+}
+
+header {
+    background: linear-gradient(120deg, #19442e, #285c40, #79a878);
+    color: white;
+    text-align: center;
+    padding: 42px 20px;
+}
+
+header h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+header p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+nav {
+    background: #19442e;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 12px 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    font-size: 13px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.current-page {
+    background: #79a878;
+    color: #173c29;
+}
+
+.calculator {
+    max-width: 850px;
+    width: 90%;
+    margin: 45px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e3eadf;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(30,70,43,0.08);
+    box-sizing: border-box;
+}
+
+.calculator h2 {
+    text-align: center;
+    color: #285c40;
+    margin-bottom: 12px;
+    font-size: 27px;
+}
+
+.intro {
+    text-align: center;
+    line-height: 1.9;
+    color: #68776b;
+    margin-bottom: 25px;
+    font-size: 15px;
+}
+
+.calculator label {
+    display: block;
+    margin-top: 22px;
+    font-weight: bold;
+    color: #285c40;
+}
+
+.calculator select,
+.calculator input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 9px;
+    border: 1px solid #b8cbb8;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 16px;
+    background: #fff;
+    color: #34443a;
+}
+
+.calculator select:focus,
+.calculator input:focus {
+    outline: 2px solid #79a878;
+    border-color: #285c40;
+}
+
+.calculate-btn,
+.print-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.calculate-btn {
+    background: #285c40;
+    color: white;
+}
+
+.calculate-btn:hover {
+    background: #19442e;
+}
+
+.print-btn {
+    background: #e7f0e3;
+    color: #285c40;
+    border: 1px solid #79a878;
+}
+
+.print-btn:hover {
+    background: #d6e8d2;
+}
+
+#result {
+    display: none;
+    margin-top: 30px;
+    padding: 22px;
+    background: #f5f9f1;
+    border: 1px solid #cbdcc5;
+    border-radius: 15px;
+}
+
+#result h3 {
+    color: #285c40;
+    text-align: center;
+    font-size: 23px;
+}
+
+#result h4 {
+    color: #285c40;
+    margin-top: 22px;
+    font-size: 17px;
+}
+
+.result-info {
+    text-align: center;
+    line-height: 1.9;
+    color: #536758;
+    margin-top: 15px;
+}
+
+.quantity-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    background: white;
+}
+
+.quantity-table th,
+.quantity-table td {
+    border: 1px solid #cbdcc5;
+    padding: 12px;
+    text-align: left;
+}
+
+.quantity-table th {
+    background: #285c40;
+    color: white;
+}
+
+.quantity-table tr:nth-child(even) {
+    background: #edf4e9;
+}
+
+.error {
+    color: #a51d2d;
+    background: #fff0f0;
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 15px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    .calculator {
+        width: 94%;
+        margin: 25px auto;
+        padding: 19px;
+    }
+
+    .calculator h2 {
+        font-size: 23px;
+    }
+
+    .quantity-table th,
+    .quantity-table td {
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    .language-box {
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 7px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+}
+
+@media print {
+
+    header,
+    nav,
+    footer,
+    .intro,
+    .language-box,
+    .calculator label,
+    .calculator select,
+    .calculator input,
+    .calculate-btn,
+    .print-btn {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .calculator {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #result {
+        display: block !important;
+        border: none;
+        background: white;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="language-box">
+
+    <span id="languageTitle">🌐 Language:</span>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<header>
+
+    <h1>
+        <span class="en">🧮 Quantity Calculator</span>
+        <span class="kn" hidden>🧮 ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </h1>
+
+    <p>
+        <span class="en">Calculate food ingredient quantities</span>
+        <span class="kn" hidden>ಆಹಾರ ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣ ಲೆಕ್ಕ ಹಾಕಿ</span>
+    </p>
+
+</header>
+
+<nav>
+
+    <a href="home.html">
+        <span class="en">Home</span>
+        <span class="kn" hidden>ಮುಖಪುಟ</span>
+    </a>
+
+    <a href="foodgroups.html">
+        <span class="en">Food Groups</span>
+        <span class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</span>
+    </a>
+
+    <a href="nutrition.html">
+        <span class="en">Nutrition</span>
+        <span class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ</span>
+    </a>
+
+    <a href="recipes.html">
+        <span class="en">Recipes</span>
+        <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+    </a>
+
+    <a href="weeklymenu.html">
+        <span class="en">Weekly Menu</span>
+        <span class="kn" hidden>ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+    </a>
+
+    <a href="calculator.html" class="current-page">
+        <span class="en">Quantity Calculator</span>
+        <span class="kn" hidden>ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </a>
+
+    <a href="healthytips.html">
+        <span class="en">Healthy Tips</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಸಲಹೆಗಳು</span>
+    </a>
+
+    <a href="childgrowth.html">
+        <span class="en">Child Growth</span>
+        <span class="kn" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</span>
+    </a>
+
+    <a href="about.html">
+        <span class="en">About Us</span>
+        <span class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</span>
+    </a>
+
+</nav>
+
+<main class="calculator">
+
+    <h2>
+        <span class="en">🌿 Recipe Quantity Calculator</span>
+        <span class="kn">🌿 ಅಡುಗೆ ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </h2>
+
+    <p class="intro">
+
+        <span class="en">
+            Calculate the required food ingredients according to the
+            number of children or members.
+        </span>
+
+        <span class="kn" hidden>
+            ಮಕ್ಕಳು ಅಥವಾ ಸದಸ್ಯರ ಸಂಖ್ಯೆಗೆ ಅನುಗುಣವಾಗಿ ಬೇಕಾದ
+            ಆಹಾರ ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣವನ್ನು ಲೆಕ್ಕ ಹಾಕಿ.
+        </span>
+
+    </p>
+
+    <label for="recipe">
+
+        <span class="en">🍲 Select Recipe</span>
+        <span class="kn" hidden>🍲 ಅಡುಗೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</span>
+
+    </label>
+
+    <select id="recipe">
+
+        <option value="sambar">Rice and Sambar</option>
+        <option value="khichdi">Vegetable Khichdi</option>
+        <option value="greendal">Rice and Green Gram Dal</option>
+        <option value="pulao">Vegetable Pulao</option>
+        <option value="sweetpongal">Sweet Pongal</option>
+        <option value="upma">Vegetable Upma</option>
+
+    </select>
+
+    <label for="servings">
+
+        <span class="en">👶 Number of Servings</span>
+        <span class="kn" hidden>👶 ಊಟ ಮಾಡುವವರ ಸಂಖ್ಯೆ</span>
+
+    </label>
+
+    <input
+        type="number"
+        id="servings"
+        min="1"
+        max="100"
+        step="1"
+        value="20"
+        placeholder="Enter number of servings"
+    >
+
+    <button class="calculate-btn" onclick="calculateQuantity()">
+
+        <span class="en">Calculate Quantity</span>
+        <span class="kn" hidden>ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ</span>
+
+    </button>
+
+    <div id="result" aria-live="polite"></div>
+
+    <button class="print-btn" id="printButton"
+            onclick="window.print()" style="display:none;">
+
+        <span class="en">🖨️ Print Result</span>
+        <span class="kn" hidden>🖨️ ಫಲಿತಾಂಶ ಮುದ್ರಿಸಿ</span>
+
+    </button>
+
+</main>
+
+<footer>
+
+    <h3>
+        <span class="en">
+            Diet and Nutrition Awareness Tool for Anganwadi Children
+        </span>
+
+        <span class="kn" hidden>
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+        </span>
+    </h3>
+
+    <p>
+        <span class="en">Healthy Food – Healthy Life 💚</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚</span>
+    </p>
+
+    <p>© 2026</p>
+
+</footer>
+
+<script>
+
+const recipeNames = {
+
+    en: {
+        sambar: "Rice and Sambar",
+        khichdi: "Vegetable Khichdi",
+        greendal: "Rice and Green Gram Dal",
+        pulao: "Vegetable Pulao",
+        sweetpongal: "Sweet Pongal",
+        upma: "Vegetable Upma"
+    },
+
+    kn: {
+        sambar: "ಅನ್ನ ಮತ್ತು ಸಾಂಬಾರ್",
+        khichdi: "ತರಕಾರಿ ಖಿಚಡಿ",
+        greendal: "ಅನ್ನ ಮತ್ತು ಹೆಸರುಬೇಳೆ",
+        pulao: "ತರಕಾರಿ ಪುಲಾವ್",
+        sweetpongal: "ಸಿಹಿ ಪೊಂಗಲ್",
+        upma: "ತರಕಾರಿ ಉಪ್ಪಿಟ್ಟು"
+    }
+
+};
+
+const recipes = {
+
+    sambar: {
+
+        name: "Rice and Sambar",
+        kannada: "ಅನ್ನ ಮತ್ತು ಸಾಂಬಾರ್",
+
+        ingredients: [
+            ["Rice", "ಅಕ್ಕಿ", 40, "g", "ಗ್ರಾಂ"],
+            ["Toor dal", "ತೊಗರಿಬೇಳೆ", 20, "g", "ಗ್ರಾಂ"],
+            ["Mixed vegetables", "ಮಿಶ್ರ ತರಕಾರಿಗಳು", 40, "g", "ಗ್ರಾಂ"],
+            ["Tamarind", "ಹುಣಸೆಹಣ್ಣು", 5, "g", "ಗ್ರಾಂ"],
+            ["Sambar powder", "ಸಾಂಬಾರ್ ಪುಡಿ", 3, "g", "ಗ್ರಾಂ"],
+            ["Oil", "ಎಣ್ಣೆ", 5, "ml", "ಮಿಲಿ"],
+            ["Water", "ನೀರು", 200, "ml", "ಮಿಲಿ"]
+        ]
+    },
+
+    khichdi: {
+
+        name: "Vegetable Khichdi",
+        kannada: "ತರಕಾರಿ ಖಿಚಡಿ",
+
+        ingredients: [
+            ["Rice", "ಅಕ್ಕಿ", 30, "g", "ಗ್ರಾಂ"],
+            ["Moong dal", "ಹೆಸರುಬೇಳೆ", 20, "g", "ಗ್ರಾಂ"],
+            ["Carrot", "ಕ್ಯಾರೆಟ್", 10, "g", "ಗ್ರಾಂ"],
+            ["Beans", "ಹುರಳಿಕಾಯಿ", 10, "g", "ಗ್ರಾಂ"],
+            ["Green peas", "ಬಟಾಣಿ", 10, "g", "ಗ್ರಾಂ"],
+            ["Oil", "ಎಣ್ಣೆ", 5, "ml", "ಮಿಲಿ"],
+            ["Water", "ನೀರು", 180, "ml", "ಮಿಲಿ"]
+        ]
+    },
+
+    greendal: {
+
+        name: "Rice and Green Gram Dal",
+        kannada: "ಅನ್ನ ಮತ್ತು ಹೆಸರುಬೇಳೆ",
+
+        ingredients: [
+            ["Rice", "ಅಕ್ಕಿ", 40, "g", "ಗ್ರಾಂ"],
+            ["Green gram dal", "ಹೆಸರುಬೇಳೆ", 25, "g", "ಗ್ರಾಂ"],
+            ["Onion", "ಈರುಳ್ಳಿ", 10, "g", "ಗ್ರಾಂ"],
+            ["Tomato", "ಟೊಮೆಟೊ", 15, "g", "ಗ್ರಾಂ"],
+            ["Oil", "ಎಣ್ಣೆ", 5, "ml", "ಮಿಲಿ"],
+            ["Water", "ನೀರು", 200, "ml", "ಮಿಲಿ"]
+        ]
+    },
+
+    pulao: {
+
+        name: "Vegetable Pulao",
+        kannada: "ತರಕಾರಿ ಪುಲಾವ್",
+
+        ingredients: [
+            ["Rice", "ಅಕ್ಕಿ", 40, "g", "ಗ್ರಾಂ"],
+            ["Carrot", "ಕ್ಯಾರೆಟ್", 15, "g", "ಗ್ರಾಂ"],
+            ["Beans", "ಹುರಳಿಕಾಯಿ", 10, "g", "ಗ್ರಾಂ"],
+            ["Green peas", "ಬಟಾಣಿ", 10, "g", "ಗ್ರಾಂ"],
+            ["Onion", "ಈರುಳ್ಳಿ", 10, "g", "ಗ್ರಾಂ"],
+            ["Oil", "ಎಣ್ಣೆ", 5, "ml", "ಮಿಲಿ"],
+            ["Pulao masala", "ಪುಲಾವ್ ಮಸಾಲೆ", 3, "g", "ಗ್ರಾಂ"],
+            ["Water", "ನೀರು", 100, "ml", "ಮಿಲಿ"]
+        ]
+    },
+
+    sweetpongal: {
+
+        name: "Sweet Pongal",
+        kannada: "ಸಿಹಿ ಪೊಂಗಲ್",
+
+        ingredients: [
+            ["Rice", "ಅಕ್ಕಿ", 25, "g", "ಗ್ರಾಂ"],
+            ["Moong dal", "ಹೆಸರುಬೇಳೆ", 10, "g", "ಗ್ರಾಂ"],
+            ["Jaggery", "ಬೆಲ್ಲ", 25, "g", "ಗ್ರಾಂ"],
+            ["Milk", "ಹಾಲು", 25, "ml", "ಮಿಲಿ"],
+            ["Ghee", "ತುಪ್ಪ", 2.5, "ml", "ಮಿಲಿ"],
+            ["Cashews", "ಗೋಡಂಬಿ", 2.5, "g", "ಗ್ರಾಂ"],
+            ["Raisins", "ಒಣದ್ರಾಕ್ಷಿ", 2.5, "g", "ಗ್ರಾಂ"],
+            ["Cardamom powder", "ಏಲಕ್ಕಿ ಪುಡಿ", 0.1, "g", "ಗ್ರಾಂ"],
+            ["Water", "ನೀರು", 50, "ml", "ಮಿಲಿ"]
+        ]
+    },
+
+    upma: {
+
+        name: "Vegetable Upma",
+        kannada: "ತರಕಾರಿ ಉಪ್ಪಿಟ್ಟು",
+
+        ingredients: [
+            ["Rava", "ರವೆ", 35, "g", "ಗ್ರಾಂ"],
+            ["Carrot", "ಕ್ಯಾರೆಟ್", 10, "g", "ಗ್ರಾಂ"],
+            ["Beans", "ಹುರಳಿಕಾಯಿ", 10, "g", "ಗ್ರಾಂ"],
+            ["Onion", "ಈರುಳ್ಳಿ", 10, "g", "ಗ್ರಾಂ"],
+            ["Oil", "ಎಣ್ಣೆ", 5, "ml", "ಮಿಲಿ"],
+            ["Mustard seeds", "ಸಾಸಿವೆ", 1, "g", "ಗ್ರಾಂ"],
+            ["Water", "ನೀರು", 100, "ml", "ಮಿಲಿ"]
+        ]
+    }
+
+};
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.body.classList.toggle("kn", language === "kn");
+
+    document.querySelectorAll(".en").forEach(function(element) {
+        element.hidden = language !== "en";
+    });
+
+    document.querySelectorAll(".kn").forEach(function(element) {
+        element.hidden = language !== "kn";
+    });
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+    document.getElementById("servings").placeholder =
+        language === "en"
+        ? "Enter number of servings"
+        : "ಊಟ ಮಾಡುವವರ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ";
+
+    updateRecipeOptions(language);
+
+    if (document.getElementById("result").style.display === "block") {
+        calculateQuantity();
+    }
+
+}
+
+function updateRecipeOptions(language) {
+
+    const recipeSelect = document.getElementById("recipe");
+
+    Array.from(recipeSelect.options).forEach(function(option) {
+        option.textContent = recipeNames[language][option.value];
+    });
+
+}
+
+function formatQuantity(value) {
+
+    return Number(value.toFixed(2)).toString();
+
+}
+
+function calculateQuantity() {
+
+    const recipeId = document.getElementById("recipe").value;
+
+    const servings = Number(document.getElementById("servings").value);
+
+    const result = document.getElementById("result");
+
+    const printButton = document.getElementById("printButton");
+
+    const isKannada = document.body.classList.contains("kn");
+
+    if (!Number.isInteger(servings) || servings < 1 || servings > 100) {
+
+        result.style.display = "block";
+
+        printButton.style.display = "none";
+
+        result.innerHTML = isKannada
+
+            ? `<div class="error">
+                ದಯವಿಟ್ಟು 1 ರಿಂದ 100 ರವರೆಗಿನ ಪೂರ್ಣ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.
+               </div>`
+
+            : `<div class="error">
+                Please enter a whole number between 1 and 100.
+               </div>`;
+
+        return;
+
+    }
+
+    const selectedRecipe = recipes[recipeId];
+
+    let output = `
+
+        <h3>
+            ${isKannada ? selectedRecipe.kannada : selectedRecipe.name}
+        </h3>
+
+        <div class="result-info">
+
+            <strong>
+                ${isKannada ? "ಊಟ ಮಾಡುವವರ ಸಂಖ್ಯೆ" : "Number of Servings"}:
+                ${servings}
+            </strong>
+
+        </div>
+
+        <h4>
+            ${isKannada ? "🥗 ಬೇಕಾದ ಪದಾರ್ಥಗಳು" : "🥗 Required Ingredients"}
+        </h4>
+
+        <table class="quantity-table">
+
+            <tr>
+                <th>${isKannada ? "ಪದಾರ್ಥ" : "Ingredient"}</th>
+                <th>${isKannada ? "ಪ್ರಮಾಣ" : "Quantity"}</th>
+            </tr>
+
+    `;
+
+    selectedRecipe.ingredients.forEach(function(item) {
+
+        const quantity = item[2] * servings;
+
+        output += `
+
+            <tr>
+
+                <td>
+                    ${isKannada ? item[1] : item[0]}
+                </td>
+
+                <td>
+                    ${formatQuantity(quantity)}
+                    ${isKannada ? item[4] : item[3]}
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+    output += `
+
+        </table>
+
+        <p class="result-info">
+
+            <strong>${isKannada ? "ಸೂಚನೆ:" : "Note:"}</strong>
+
+            ${isKannada
+                ? "ಇವು ಅಂದಾಜು ಪ್ರಮಾಣಗಳಾಗಿವೆ. ಮಕ್ಕಳ ವಯಸ್ಸು, ಆಹಾರದ ಅಗತ್ಯ ಮತ್ತು ತಯಾರಿಸುವ ವಿಧಾನಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಪ್ರಮಾಣವನ್ನು ಬದಲಾಯಿಸಿ."
+                : "These are approximate quantities. Adjust according to children's age, food requirements and preparation method."
+            }
+
+        </p>
+
+    `;
+
+    result.innerHTML = output;
+
+    result.style.display = "block";
+
+    printButton.style.display = "block";
+
+}
+
+document.getElementById("recipe").addEventListener(
+    "change",
+    calculateQuantity
+);
+
+document.getElementById("servings").addEventListener(
+    "input",
+    function() {
+
+        if (this.value !== "") {
+            calculateQuantity();
+        }
+
+    }
+);
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+    calculateQuantity();
+
+});
+
+</script>
+
+</body>
+</html>

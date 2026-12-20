@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nutrition Information | ಪೌಷ್ಟಿಕಾಂಶದ ಮಾಹಿತಿ</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf7ef;
+    color: #34443a;
+}
+
+body.kn {
+    font-family: "Noto Sans Kannada", Arial, sans-serif;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 6%;
+    background: white;
+    color: #285c40;
+    font-weight: 600;
+}
+
+.language-box button {
+    padding: 9px 17px;
+    border: 1px solid #79a878;
+    border-radius: 25px;
+    background: #e7f0e3;
+    color: #285c40;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.language-box button.active,
+.language-box button:hover {
+    background: #285c40;
+    color: white;
+}
+
+/* HEADER */
+
+.nutrition-header {
+    background: linear-gradient(120deg, #19442e, #285c40, #79a878);
+    color: white;
+    text-align: center;
+    padding: 42px 20px;
+}
+
+.nutrition-header h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.nutrition-header p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #19442e;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 12px 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    font-size: 13px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.current-page {
+    background: #79a878;
+    color: #173c29;
+}
+
+/* MAIN CONTAINER */
+
+.nutrition-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 22px;
+}
+
+.nutrition-intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.nutrition-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.nutrition-intro h2 {
+    color: #285c40;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.nutrition-intro p {
+    color: #68776b;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* NUTRITION TABLE */
+
+.table-card {
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid #e3eadf;
+    box-shadow: 0 5px 16px rgba(30,70,43,0.06);
+}
+
+.table-heading {
+    color: #285c40;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: white;
+    text-align: center;
+}
+
+th {
+    background: #285c40;
+    color: white;
+    padding: 17px 12px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e3eadf;
+    color: #46574a;
+    font-size: 15px;
+}
+
+tbody tr:nth-child(even) {
+    background: #f0f5ed;
+}
+
+tbody tr:hover {
+    background: #e7f0e3;
+}
+
+td:first-child {
+    font-weight: 600;
+    color: #285c40;
+}
+
+/* TABLE NOTE */
+
+.table-note {
+    margin-top: 17px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #faf1dc;
+    color: #665638;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* NUTRIENT INFORMATION */
+
+.info-section {
+    margin-top: 40px;
+}
+
+.info-section > h2 {
+    text-align: center;
+    color: #285c40;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+.nutrient-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 20px;
+}
+
+.nutrient-card {
+    background: white;
+    border: 1px solid #e3eadf;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 5px 14px rgba(30,70,43,0.05);
+    transition: 0.25s;
+}
+
+.nutrient-card:hover {
+    transform: translateY(-4px);
+    border-color: #79a878;
+}
+
+.nutrient-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.nutrient-card h3 {
+    color: #285c40;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.nutrient-card p {
+    color: #68776b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* HEALTHY FOOD MESSAGE */
+
+.nutrition-note {
+    margin-top: 40px;
+    padding: 27px;
+    border-radius: 20px;
+    background: linear-gradient(120deg,#e7f0e3,#faf1dc);
+    border-left: 6px solid #79a878;
+    text-align: center;
+}
+
+.nutrition-note h3 {
+    color: #285c40;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.nutrition-note p {
+    color: #536758;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+
+    .nutrient-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:650px) {
+
+    .language-box {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nutrition-header {
+        padding: 32px 15px;
+    }
+
+    .nutrition-container {
+        margin: 35px auto;
+        padding: 0 13px;
+    }
+
+    .nutrition-intro h2 {
+        font-size: 25px;
+    }
+
+    .table-card {
+        padding: 14px;
+    }
+
+    .table-heading {
+        font-size: 18px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    .nutrition-note {
+        padding: 22px 16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE SELECTOR -->
+
+<div class="language-box">
+
+    <span id="languageTitle">🌐 Language:</span>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<!-- HEADER -->
+
+<header class="nutrition-header">
+
+    <h1>
+        <span class="en">🥗 Nutrition Information</span>
+        <span class="kn" hidden>🥗 ಪೌಷ್ಟಿಕಾಂಶದ ಮಾಹಿತಿ</span>
+    </h1>
+
+    <p class="en">Know Your Food, Know Your Nutrition</p>
+
+    <p class="kn" hidden>
+        ನಿಮ್ಮ ಆಹಾರವನ್ನು ತಿಳಿಯಿರಿ, ಪೌಷ್ಟಿಕಾಂಶವನ್ನು ಅರಿಯಿರಿ
+    </p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="home.html">
+        <span class="en">Home</span>
+        <span class="kn" hidden>ಮುಖಪುಟ</span>
+    </a>
+
+    <a href="foodgroups.html">
+        <span class="en">Food Groups</span>
+        <span class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</span>
+    </a>
+
+    <a href="nutrition.html" class="current-page">
+        <span class="en">Nutrition</span>
+        <span class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ</span>
+    </a>
+
+    <a href="recipes.html">
+        <span class="en">Recipes</span>
+        <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+    </a>
+
+    <a href="weeklymenu.html">
+        <span class="en">Weekly Menu</span>
+        <span class="kn" hidden>ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+    </a>
+
+    <a href="calculator.html">
+        <span class="en">Quantity Calculator</span>
+        <span class="kn" hidden>ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </a>
+
+    <a href="healthytips.html">
+        <span class="en">Healthy Food Tips</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</span>
+    </a>
+
+    <a href="childgrowth.html">
+        <span class="en">Child Growth</span>
+        <span class="kn" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</span>
+    </a>
+
+    <a href="about.html">
+        <span class="en">About Us</span>
+        <span class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</span>
+    </a>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<main class="nutrition-container">
+
+    <!-- INTRODUCTION -->
+
+    <section class="nutrition-intro">
+
+        <div class="nutrition-icon">🍎 🥛 🌾</div>
+
+        <h2>
+            <span class="en">Understanding Food Nutrition</span>
+            <span class="kn" hidden>ಆಹಾರದ ಪೌಷ್ಟಿಕಾಂಶವನ್ನು ತಿಳಿಯಿರಿ</span>
+        </h2>
+
+        <p class="en">
+            Food provides energy and nutrients needed by our body.
+            Learn about the approximate nutritional values of some
+            commonly used foods.
+        </p>
+
+        <p class="kn" hidden>
+            ಆಹಾರವು ನಮ್ಮ ದೇಹಕ್ಕೆ ಅಗತ್ಯವಾದ ಶಕ್ತಿ ಮತ್ತು ಪೋಷಕಾಂಶಗಳನ್ನು
+            ಒದಗಿಸುತ್ತದೆ. ಸಾಮಾನ್ಯವಾಗಿ ಬಳಸುವ ಕೆಲವು ಆಹಾರಗಳ ಅಂದಾಜು
+            ಪೌಷ್ಟಿಕಾಂಶದ ಮೌಲ್ಯಗಳನ್ನು ತಿಳಿಯಿರಿ.
+        </p>
+
+    </section>
+
+    <!-- NUTRITION TABLE -->
+
+    <section class="table-card">
+
+        <h3 class="table-heading">
+            <span class="en">📊 Nutritional Values of Foods</span>
+            <span class="kn" hidden>📊 ಆಹಾರಗಳ ಪೌಷ್ಟಿಕಾಂಶದ ಮೌಲ್ಯಗಳು</span>
+        </h3>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+
+                        <th>
+                            <span class="en">Food Name</span>
+                            <span class="kn" hidden>ಆಹಾರದ ಹೆಸರು</span>
+                        </th>
+
+                        <th>
+                            <span class="en">Calories (kcal)</span>
+                            <span class="kn" hidden>ಕ್ಯಾಲೊರಿಗಳು</span>
+                        </th>
+
+                        <th>
+                            <span class="en">Protein (g)</span>
+                            <span class="kn" hidden>ಪ್ರೋಟೀನ್ (ಗ್ರಾಂ)</span>
+                        </th>
+
+                        <th>
+                            <span class="en">Carbohydrates (g)</span>
+                            <span class="kn" hidden>ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ (ಗ್ರಾಂ)</span>
+                        </th>
+
+                        <th>
+                            <span class="en">Fat (g)</span>
+                            <span class="kn" hidden>ಕೊಬ್ಬು (ಗ್ರಾಂ)</span>
+                        </th>
+
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>
+                            <span class="en">Rice (raw)</span>
+                            <span class="kn" hidden>ಅಕ್ಕಿ (ಕಚ್ಚಾ)</span>
+                        </td>
+                        <td>365</td>
+                        <td>7.1</td>
+                        <td>80</td>
+                        <td>0.7</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="en">Ragi (raw)</span>
+                            <span class="kn" hidden>ರಾಗಿ (ಕಚ್ಚಾ)</span>
+                        </td>
+                        <td>336</td>
+                        <td>7.3</td>
+                        <td>72</td>
+                        <td>1.3</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="en">Wheat (raw)</span>
+                            <span class="kn" hidden>ಗೋಧಿ (ಕಚ್ಚಾ)</span>
+                        </td>
+                        <td>340</td>
+                        <td>13.2</td>
+                        <td>72</td>
+                        <td>2.5</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="en">Green Gram (raw)</span>
+                            <span class="kn" hidden>ಹೆಸರುಕಾಳು (ಕಚ್ಚಾ)</span>
+                        </td>
+                        <td>347</td>
+                        <td>23.9</td>
+                        <td>62.6</td>
+                        <td>1.2</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="en">Banana</span>
+                            <span class="kn" hidden>ಬಾಳೆಹಣ್ಣು</span>
+                        </td>
+                        <td>89</td>
+                        <td>1.1</td>
+                        <td>22.8</td>
+                        <td>0.3</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="en">Milk (whole)</span>
+                            <span class="kn" hidden>ಹಾಲು (ಪೂರ್ಣ ಕೊಬ್ಬಿನ)</span>
+                        </td>
+                        <td>61</td>
+                        <td>3.2</td>
+                        <td>4.8</td>
+                        <td>3.3</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <span class="en">Egg (whole)</span>
+                            <span class="kn" hidden>ಮೊಟ್ಟೆ (ಪೂರ್ಣ)</span>
+                        </td>
+                        <td>143</td>
+                        <td>12.6</td>
+                        <td>0.7</td>
+                        <td>9.5</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-note">
+
+            <p class="en">
+                <strong>Note:</strong> These are approximate values
+                per 100 grams of food. Actual values may vary depending
+                on food variety and preparation method.
+            </p>
+
+            <p class="kn" hidden>
+                <strong>ಸೂಚನೆ:</strong> ಇವು ಪ್ರತಿ 100 ಗ್ರಾಂ ಆಹಾರದಲ್ಲಿನ
+                ಅಂದಾಜು ಮೌಲ್ಯಗಳಾಗಿವೆ. ಆಹಾರದ ವಿಧ ಮತ್ತು ತಯಾರಿಸುವ
+                ವಿಧಾನಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಮೌಲ್ಯಗಳು ಬದಲಾಗಬಹುದು.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- IMPORTANCE OF NUTRIENTS -->
+
+    <section class="info-section">
+
+        <h2>
+            <span class="en">🌿 Importance of Nutrients</span>
+            <span class="kn" hidden>🌿 ಪೌಷ್ಟಿಕಾಂಶಗಳ ಮಹತ್ವ</span>
+        </h2>
+
+        <div class="nutrient-grid">
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🫘</div>
+
+                <h3>
+                    <span class="en">Protein</span>
+                    <span class="kn" hidden>ಪ್ರೋಟೀನ್</span>
+                </h3>
+
+                <p class="en">
+                    Helps in body growth and repair of body tissues.
+                </p>
+
+                <p class="kn" hidden>
+                    ದೇಹದ ಬೆಳವಣಿಗೆ ಮತ್ತು ಅಂಗಾಂಶಗಳ ದುರಸ್ತಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🌾</div>
+
+                <h3>
+                    <span class="en">Carbohydrates</span>
+                    <span class="kn" hidden>ಕಾರ್ಬೋಹೈಡ್ರೇಟ್</span>
+                </h3>
+
+                <p class="en">
+                    Provide energy for daily activities.
+                </p>
+
+                <p class="kn" hidden>
+                    ದೈನಂದಿನ ಚಟುವಟಿಕೆಗಳಿಗೆ ಶಕ್ತಿಯನ್ನು ಒದಗಿಸುತ್ತವೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🥜</div>
+
+                <h3>
+                    <span class="en">Fat</span>
+                    <span class="kn" hidden>ಕೊಬ್ಬು</span>
+                </h3>
+
+                <p class="en">
+                    Provides energy and helps the body absorb certain vitamins.
+                </p>
+
+                <p class="kn" hidden>
+                    ಶಕ್ತಿಯನ್ನು ಒದಗಿಸುತ್ತದೆ ಮತ್ತು ಕೆಲವು ಜೀವಸತ್ವಗಳನ್ನು
+                    ದೇಹ ಹೀರಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🥕</div>
+
+                <h3>
+                    <span class="en">Vitamins and Minerals</span>
+                    <span class="kn" hidden>ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಗಳು</span>
+                </h3>
+
+                <p class="en">
+                    Support normal body functions and overall health.
+                </p>
+
+                <p class="kn" hidden>
+                    ದೇಹದ ಸಾಮಾನ್ಯ ಕಾರ್ಯಚಟುವಟಿಕೆ ಮತ್ತು ಆರೋಗ್ಯವನ್ನು
+                    ಕಾಪಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- HEALTHY FOOD MESSAGE -->
+
+    <section class="nutrition-note">
+
+        <h3>
+            <span class="en">💚 Eat a Variety of Nutritious Foods</span>
+            <span class="kn" hidden>💚 ವಿವಿಧ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳನ್ನು ಸೇವಿಸಿ</span>
+        </h3>
+
+        <p class="en">
+            Include cereals, pulses, fruits, vegetables and other
+            suitable foods in children's meals to provide a variety
+            of nutrients.
+        </p>
+
+        <p class="kn" hidden>
+            ವಿವಿಧ ಪೋಷಕಾಂಶಗಳನ್ನು ಒದಗಿಸಲು ಮಕ್ಕಳ ಊಟದಲ್ಲಿ ಧಾನ್ಯಗಳು,
+            ಬೇಳೆಕಾಳುಗಳು, ಹಣ್ಣುಗಳು, ತರಕಾರಿಗಳು ಮತ್ತು ಸೂಕ್ತವಾದ
+            ಇತರ ಆಹಾರಗಳನ್ನು ಸೇರಿಸಿ.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- UPDATED FOOTER -->
+
+<footer>
+
+    <h3>
+        <span class="en">
+            Diet and Nutrition Awareness Tool for Anganwadi Children
+        </span>
+
+        <span class="kn" hidden>
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+        </span>
+    </h3>
+
+    <p class="en">
+        Healthy Food – Healthy Life 💚
+    </p>
+
+    <p class="kn" hidden>
+        ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚
+    </p>
+
+    <p>
+        © 2026
+    </p>
+
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.body.classList.toggle("kn", language === "kn");
+
+    document.querySelectorAll(".en").forEach(function(element) {
+        element.hidden = language !== "en";
+    });
+
+    document.querySelectorAll(".kn").forEach(function(element) {
+        element.hidden = language !== "kn";
+    });
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Weekly Food Menu | ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: #faf7ef;
+    color: #34443a;
+    font-family: Arial, sans-serif;
+}
+
+body.kn {
+    font-family: "Noto Sans Kannada", Arial, sans-serif;
+}
+
+/* LANGUAGE */
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 6%;
+    background: white;
+}
+
+.language-box span {
+    font-weight: 600;
+    color: #285c40;
+}
+
+.language-box button {
+    padding: 9px 17px;
+    border: 1px solid #79a878;
+    border-radius: 25px;
+    background: #e7f0e3;
+    color: #285c40;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.language-box button.active,
+.language-box button:hover {
+    background: #285c40;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg, #19442e, #285c40, #79a878);
+    color: white;
+    text-align: center;
+    padding: 42px 20px;
+}
+
+header h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+header p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #19442e;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 12px 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    font-size: 13px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.current-page {
+    background: #79a878;
+    color: #173c29;
+}
+
+/* MAIN CONTAINER */
+
+.menu-container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 45px auto;
+    text-align: center;
+}
+
+.menu-heading {
+    margin-bottom: 32px;
+}
+
+.menu-heading h2 {
+    color: #285c40;
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.menu-heading p {
+    color: #68776b;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+/* MENU CARDS */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.food-card {
+    background: white;
+    border: 1px solid #e3eadf;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 5px 16px rgba(30,70,43,0.06);
+    transition: 0.25s;
+    overflow: hidden;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+    border-color: #79a878;
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.food-card h3 {
+    color: #285c40;
+    font-size: 20px;
+    margin: 16px 0 9px;
+}
+
+.food-card p {
+    color: #68776b;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 48px;
+}
+
+.food-card a {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 19px;
+    background: #285c40;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.food-card a:hover {
+    background: #79a878;
+    color: #173c29;
+}
+
+/* ADDITIONAL FOOD ITEMS */
+
+.extra-food-section {
+    margin-top: 55px;
+}
+
+.extra-food-section > h2 {
+    color: #285c40;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.extra-food-section > p {
+    color: #68776b;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.extra-food-card {
+    background: white;
+    border: 1px solid #e3eadf;
+    border-radius: 20px;
+    padding: 22px;
+    max-width: 850px;
+    margin: auto;
+    box-shadow: 0 5px 16px rgba(30,70,43,0.06);
+}
+
+.extra-food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.extra-food-grid img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.extra-food-grid h3 {
+    color: #285c40;
+    margin-top: 13px;
+    font-size: 20px;
+}
+
+.extra-note {
+    background: #e7f0e3;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 23px;
+    line-height: 1.9;
+    color: #425b47;
+    font-size: 14px;
+}
+
+/* HEALTHY MESSAGE */
+
+.healthy-message {
+    margin-top: 40px;
+    background: linear-gradient(120deg, #e7f0e3, #faf1dc);
+    border-left: 6px solid #79a878;
+    padding: 25px;
+    border-radius: 17px;
+}
+
+.healthy-message h3 {
+    color: #285c40;
+    margin-bottom: 10px;
+}
+
+.healthy-message p {
+    color: #536758;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+    line-height: 1.9;
+}
+
+footer h3 {
+    margin-bottom: 12px;
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+
+    .menu-grid,
+    .extra-food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-container {
+        width: 94%;
+    }
+
+    .language-box {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .menu-heading h2 {
+        font-size: 24px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 9px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE SELECTOR -->
+
+<div class="language-box">
+
+    <span id="languageTitle">🌐 Language:</span>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>
+        <span class="en">🍽️ Weekly Food Menu</span>
+        <span class="kn" hidden>🍽️ ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+    </h1>
+
+    <p>
+        <span class="en">Healthy and nutritious food for children</span>
+        <span class="kn" hidden>ಮಕ್ಕಳ ಆರೋಗ್ಯಕರ ಬೆಳವಣಿಗೆಗಾಗಿ ಪೌಷ್ಟಿಕ ಆಹಾರ</span>
+    </p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="home.html">
+        <span class="en">Home</span>
+        <span class="kn" hidden>ಮುಖಪುಟ</span>
+    </a>
+
+    <a href="foodgroups.html">
+        <span class="en">Food Groups</span>
+        <span class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</span>
+    </a>
+
+    <a href="nutrition.html">
+        <span class="en">Nutrition</span>
+        <span class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ</span>
+    </a>
+
+    <a href="recipes.html">
+        <span class="en">Recipes</span>
+        <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+    </a>
+
+    <a href="weeklymenu.html" class="current-page">
+        <span class="en">Weekly Menu</span>
+        <span class="kn" hidden>ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+    </a>
+
+    <a href="calculator.html">
+        <span class="en">Quantity Calculator</span>
+        <span class="kn" hidden>ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </a>
+
+    <a href="healthytips.html">
+        <span class="en">Healthy Tips</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಸಲಹೆಗಳು</span>
+    </a>
+
+    <a href="childgrowth.html">
+        <span class="en">Child Growth</span>
+        <span class="kn" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</span>
+    </a>
+
+    <a href="about.html">
+        <span class="en">About Us</span>
+        <span class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</span>
+    </a>
+
+</nav>
+
+<!-- WEEKLY MENU -->
+
+<main class="menu-container">
+
+    <section class="menu-heading">
+
+        <h2>
+            <span class="en">🌿 Weekly Anganwadi Food Menu</span>
+            <span class="kn" hidden>🌿 ವಾರದ ಅಂಗನವಾಡಿ ಆಹಾರ ಪಟ್ಟಿ</span>
+        </h2>
+
+        <p>
+            <span class="en">
+                Explore a variety of food ideas for a healthy and balanced weekly menu.
+            </span>
+
+            <span class="kn" hidden>
+                ಆರೋಗ್ಯಕರ ಮತ್ತು ಸಮತೋಲಿತ ವಾರದ ಆಹಾರ ಪಟ್ಟಿಗಾಗಿ ವಿವಿಧ ಆಹಾರಗಳನ್ನು ತಿಳಿಯಿರಿ.
+            </span>
+        </p>
+
+    </section>
+
+    <div class="menu-grid">
+
+        <!-- MONDAY -->
+
+        <div class="food-card">
+
+            <img src="images/sambar.jpg" alt="Rice and Sambar">
+
+            <h3>
+                <span class="en">Monday</span>
+                <span class="kn" hidden>ಸೋಮವಾರ</span>
+            </h3>
+
+            <p>
+                <span class="en">Rice and Sambar</span>
+                <span class="kn" hidden>ಅನ್ನ ಮತ್ತು ಸಾಂಬಾರ್</span>
+            </p>
+
+            <a href="recipes.html#sambar">
+                <span class="en">View Recipe →</span>
+                <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನ ನೋಡಿ →</span>
+            </a>
+
+        </div>
+
+        <!-- TUESDAY -->
+
+        <div class="food-card">
+
+            <img src="images/khichdi.jpg.jpeg" alt="Vegetable Khichdi">
+
+            <h3>
+                <span class="en">Tuesday</span>
+                <span class="kn" hidden>ಮಂಗಳವಾರ</span>
+            </h3>
+
+            <p>
+                <span class="en">Vegetable Khichdi</span>
+                <span class="kn" hidden>ತರಕಾರಿ ಖಿಚಡಿ</span>
+            </p>
+
+            <a href="recipes.html#khichdi">
+                <span class="en">View Recipe →</span>
+                <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನ ನೋಡಿ →</span>
+            </a>
+
+        </div>
+
+        <!-- WEDNESDAY -->
+
+        <div class="food-card">
+
+            <img src="images/greenmoongdal.jpg" alt="Green Gram Dal">
+
+            <h3>
+                <span class="en">Wednesday</span>
+                <span class="kn" hidden>ಬುಧವಾರ</span>
+            </h3>
+
+            <p>
+                <span class="en">Rice and Green Gram Dal</span>
+                <span class="kn" hidden>ಅನ್ನ ಮತ್ತು ಹೆಸರು ಬೇಳೆ ಸಾರು</span>
+            </p>
+
+            <a href="recipes.html#greengram">
+                <span class="en">View Recipe →</span>
+                <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನ ನೋಡಿ →</span>
+            </a>
+
+        </div>
+
+        <!-- THURSDAY -->
+
+        <div class="food-card">
+
+            <img src="images/vegetablepulao.jpg" alt="Vegetable Pulao">
+
+            <h3>
+                <span class="en">Thursday</span>
+                <span class="kn" hidden>ಗುರುವಾರ</span>
+            </h3>
+
+            <p>
+                <span class="en">Vegetable Pulao</span>
+                <span class="kn" hidden>ತರಕಾರಿ ಪಲಾವ್</span>
+            </p>
+
+            <a href="recipes.html#pulao">
+                <span class="en">View Recipe →</span>
+                <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನ ನೋಡಿ →</span>
+            </a>
+
+        </div>
+
+        <!-- FRIDAY -->
+
+        <div class="food-card">
+
+            <img src="images/sweetpongal.jpg" alt="Sweet Pongal">
+
+            <h3>
+                <span class="en">Friday</span>
+                <span class="kn" hidden>ಶುಕ್ರವಾರ</span>
+            </h3>
+
+            <p>
+                <span class="en">Sweet Pongal</span>
+                <span class="kn" hidden>ಸಿಹಿ ಪೊಂಗಲ್</span>
+            </p>
+
+            <a href="recipes.html#sweetpongal">
+                <span class="en">View Recipe →</span>
+                <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನ ನೋಡಿ →</span>
+            </a>
+
+        </div>
+
+        <!-- SATURDAY -->
+
+        <div class="food-card">
+
+            <img src="images/upma.jpg.jpeg" alt="Vegetable Upma">
+
+            <h3>
+                <span class="en">Saturday</span>
+                <span class="kn" hidden>ಶನಿವಾರ</span>
+            </h3>
+
+            <p>
+                <span class="en">Vegetable Upma</span>
+                <span class="kn" hidden>ತರಕಾರಿ ಉಪ್ಪಿಟ್ಟು</span>
+            </p>
+
+            <a href="recipes.html#upma">
+                <span class="en">View Recipe →</span>
+                <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನ ನೋಡಿ →</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ADDITIONAL FOOD ITEMS -->
+
+    <section class="extra-food-section">
+
+        <h2>
+            <span class="en">🥛 Additional Food Items</span>
+            <span class="kn" hidden>🥛 ಹೆಚ್ಚುವರಿ ಆಹಾರ ಪದಾರ್ಥಗಳು</span>
+        </h2>
+
+        <p>
+            <span class="en">
+                Other nutritious foods that can be included in children's meals.
+            </span>
+
+            <span class="kn" hidden>
+                ಮಕ್ಕಳ ಆಹಾರದಲ್ಲಿ ಸೇರಿಸಬಹುದಾದ ಇತರ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳು.
+            </span>
+        </p>
+
+        <div class="extra-food-card">
+
+            <div class="extra-food-grid">
+
+                <div>
+
+                    <img src="images/egg.jpg" alt="Boiled Egg">
+
+                    <h3>
+                        <span class="en">🥚 Boiled Egg</span>
+                        <span class="kn" hidden>🥚 ಬೇಯಿಸಿದ ಮೊಟ್ಟೆ</span>
+                    </h3>
+
+                </div>
+
+                <div>
+
+                    <img src="images/milk.jpg" alt="Milk">
+
+                    <h3>
+                        <span class="en">🥛 Milk</span>
+                        <span class="kn" hidden>🥛 ಹಾಲು</span>
+                    </h3>
+
+                </div>
+
+                <div>
+
+                    <img src="images/banana.jpg" alt="Fresh Banana">
+
+                    <h3>
+                        <span class="en">🍌 Banana</span>
+                        <span class="kn" hidden>🍌 ಬಾಳೆಹಣ್ಣು</span>
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="extra-note">
+
+                <p>
+                    <span class="en">
+                        Eggs, milk and bananas are nutritious food options.
+                        They provide important nutrients that support children's
+                        growth and development.
+                    </span>
+
+                    <span class="kn" hidden>
+                        ಮೊಟ್ಟೆ, ಹಾಲು ಮತ್ತು ಬಾಳೆಹಣ್ಣು ಪೌಷ್ಟಿಕ ಆಹಾರಗಳಾಗಿವೆ.
+                        ಇವು ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿಗೆ ಅಗತ್ಯವಾದ
+                        ಪೋಷಕಾಂಶಗಳನ್ನು ಒದಗಿಸುತ್ತವೆ.
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HEALTHY MESSAGE -->
+
+    <section class="healthy-message">
+
+        <h3>
+            <span class="en">💚 A Healthy Meal Every Day</span>
+            <span class="kn" hidden>💚 ಪ್ರತಿದಿನ ಆರೋಗ್ಯಕರ ಆಹಾರ</span>
+        </h3>
+
+        <p>
+            <span class="en">
+                A variety of nutritious foods helps children receive
+                different nutrients needed for healthy growth and development.
+            </span>
+
+            <span class="kn" hidden>
+                ವಿವಿಧ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳು ಮಕ್ಕಳ ಆರೋಗ್ಯಕರ ಬೆಳವಣಿಗೆ ಮತ್ತು
+                ಅಭಿವೃದ್ಧಿಗೆ ಅಗತ್ಯವಾದ ಪೋಷಕಾಂಶಗಳನ್ನು ಒದಗಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.
+            </span>
+        </p>
+
+    </section>
+
+</main>
+
+<!-- UPDATED FOOTER -->
+
+<footer>
+
+    <h3>
+        <span class="en">
+            Diet and Nutrition Awareness Tool for Anganwadi Children
+        </span>
+
+        <span class="kn" hidden>
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+        </span>
+    </h3>
+
+    <p>
+        <span class="en">Healthy Food – Healthy Life 💚</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚</span>
+    </p>
+
+    <p>© 2026</p>
+
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.body.classList.toggle("kn", language === "kn");
+
+    document.querySelectorAll(".en").forEach(function(element) {
+        element.hidden = language !== "en";
+    });
+
+    document.querySelectorAll(".kn").forEach(function(element) {
+        element.hidden = language !== "kn";
+    });
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

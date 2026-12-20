@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Child Growth Awareness | ಮಕ್ಕಳ ಬೆಳವಣಿಗೆಯ ಅರಿವು</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+[hidden] {
+    display: none !important;
+}
+
+.growth-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.growth-heading {
+    text-align: center;
+    color: #287a45;
+    margin-bottom: 30px;
+}
+
+.kannada {
+    font-family: 'Noto Sans Kannada', 'Nirmala UI', sans-serif;
+    line-height: 2;
+    color: #555;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    background: white;
+}
+
+.language-box span {
+    font-size: 16px;
+    font-weight: bold;
+    color: #287a45;
+}
+
+.language-box button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: #287a45;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.language-box button.active {
+    background: #287a45;
+    color: white;
+}
+
+/* INTRODUCTION */
+
+.growth-intro {
+    background: #eaf7ed;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* GROWTH CARDS */
+
+.growth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.growth-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    border-left: 5px solid #43a66a;
+}
+
+.growth-card h2 {
+    color: #287a45;
+    font-size: 21px;
+}
+
+.growth-card p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* IMPORTANT NOTE */
+
+.growth-note {
+    background: #fff5df;
+    border-left: 5px solid #e6a52c;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+.growth-note h2 {
+    color: #8b641c;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* MOBILE DESIGN */
+
+@media(max-width: 650px) {
+
+    .growth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .language-box {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .language-box button {
+        padding: 8px 12px;
+    }
+
+    .growth-container {
+        padding: 12px;
+    }
+
+    .growth-card {
+        padding: 18px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LANGUAGE SELECTOR -->
+
+<div class="language-box">
+
+    <span id="languageTitle">🌐 Language:</span>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>
+        <span class="en">Child Growth Awareness</span>
+        <span class="kn kannada" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆಯ ಅರಿವು</span>
+    </h1>
+
+    <p>
+        <span class="en">Healthy Growth, Happy Childhood</span>
+        <span class="kn kannada" hidden>ಆರೋಗ್ಯಕರ ಬೆಳವಣಿಗೆ, ಸಂತೋಷದ ಬಾಲ್ಯ</span>
+    </p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="home.html">
+        <span class="en">Home</span>
+        <span class="kn" hidden>ಮುಖಪುಟ</span>
+    </a>
+
+    <a href="foodgroups.html">
+        <span class="en">Food Groups</span>
+        <span class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</span>
+    </a>
+
+    <a href="nutrition.html">
+        <span class="en">Nutrition</span>
+        <span class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ</span>
+    </a>
+
+    <a href="recipes.html">
+        <span class="en">Recipes</span>
+        <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+    </a>
+
+    <a href="weeklymenu.html">
+        <span class="en">Weekly Menu</span>
+        <span class="kn" hidden>ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+    </a>
+
+    <a href="calculator.html">
+        <span class="en">Quantity Calculator</span>
+        <span class="kn" hidden>ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </a>
+
+    <a href="healthytips.html">
+        <span class="en">Healthy Food Tips</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</span>
+    </a>
+
+    <a href="childgrowth.html">
+        <span class="en">Child Growth</span>
+        <span class="kn" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</span>
+    </a>
+
+    <a href="about.html">
+        <span class="en">About Us</span>
+        <span class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</span>
+    </a>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<div class="growth-container">
+
+    <div class="growth-heading">
+
+        <h1 class="en">👶 Child Growth Awareness</h1>
+
+        <h1 class="kn kannada" hidden>
+            👶 ಮಕ್ಕಳ ಬೆಳವಣಿಗೆಯ ಅರಿವು
+        </h1>
+
+    </div>
+
+    <!-- INTRODUCTION -->
+
+    <div class="growth-intro">
+
+        <h2 class="en">Healthy Growth, Happy Childhood</h2>
+
+        <h2 class="kn kannada" hidden>
+            ಆರೋಗ್ಯಕರ ಬೆಳವಣಿಗೆ, ಸಂತೋಷದ ಬಾಲ್ಯ
+        </h2>
+
+        <p class="en">
+            Every child needs nutritious food, proper care,
+            good hygiene and regular growth monitoring.
+        </p>
+
+        <p class="kn kannada" hidden>
+            ಪ್ರತಿಯೊಂದು ಮಗುವಿಗೂ ಪೌಷ್ಟಿಕ ಆಹಾರ, ಸರಿಯಾದ ಆರೈಕೆ,
+            ಉತ್ತಮ ಸ್ವಚ್ಛತೆ ಮತ್ತು ನಿಯಮಿತ ಬೆಳವಣಿಗೆಯ ಮೇಲ್ವಿಚಾರಣೆ ಅಗತ್ಯ.
+        </p>
+
+    </div>
+
+    <!-- GROWTH CARDS -->
+
+    <div class="growth-grid">
+
+        <!-- CARD 1 -->
+
+        <div class="growth-card">
+
+            <h2 class="en">1. Importance of Growth Monitoring</h2>
+
+            <h2 class="kn kannada" hidden>
+                1. ಬೆಳವಣಿಗೆಯ ಮೇಲ್ವಿಚಾರಣೆಯ ಮಹತ್ವ
+            </h2>
+
+            <p class="en">
+                Regularly monitoring a child's growth helps
+                parents and Anganwadi workers understand
+                the child's development and identify concerns
+                that may need professional attention.
+            </p>
+
+            <p class="kn kannada" hidden>
+                ಮಗುವಿನ ಬೆಳವಣಿಗೆಯನ್ನು ನಿಯಮಿತವಾಗಿ ಗಮನಿಸುವುದರಿಂದ
+                ಮಗುವಿನ ಅಭಿವೃದ್ಧಿಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಮತ್ತು
+                ಅಗತ್ಯವಿದ್ದರೆ ಆರೋಗ್ಯ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಲು
+                ಪೋಷಕರು ಹಾಗೂ ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತರಿಗೆ ಸಹಾಯವಾಗುತ್ತದೆ.
+            </p>
+
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div class="growth-card">
+
+            <h2 class="en">2. Height and Weight Awareness</h2>
+
+            <h2 class="kn kannada" hidden>
+                2. ಎತ್ತರ ಮತ್ತು ತೂಕದ ಅರಿವು
+            </h2>
+
+            <p class="en">
+                Measuring height and weight regularly helps
+                monitor a child's growth over time. Trained
+                workers can record these measurements using
+                suitable growth charts.
+            </p>
+
+            <p class="kn kannada" hidden>
+                ಎತ್ತರ ಮತ್ತು ತೂಕವನ್ನು ನಿಯಮಿತವಾಗಿ ಅಳೆಯುವುದರಿಂದ
+                ಮಗುವಿನ ಬೆಳವಣಿಗೆಯನ್ನು ಕಾಲಕಾಲಕ್ಕೆ ಗಮನಿಸಬಹುದು.
+                ತರಬೇತಿ ಪಡೆದ ಕಾರ್ಯಕರ್ತರು ಸೂಕ್ತ ಬೆಳವಣಿಗೆಯ
+                ಪಟ್ಟಿಗಳಲ್ಲಿ ಈ ವಿವರಗಳನ್ನು ದಾಖಲಿಸಬಹುದು.
+            </p>
+
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div class="growth-card">
+
+            <h2 class="en">3. Nutritious Food for Children</h2>
+
+            <h2 class="kn kannada" hidden>
+                3. ಮಕ್ಕಳಿಗೆ ಪೌಷ್ಟಿಕ ಆಹಾರ
+            </h2>
+
+            <p class="en">
+                Give children a variety of nutritious foods
+                such as cereals, pulses, vegetables, fruits,
+                milk and other suitable foods. A balanced diet
+                supports healthy development.
+            </p>
+
+            <p class="kn kannada" hidden>
+                ಮಕ್ಕಳಿಗೆ ಧಾನ್ಯಗಳು, ಬೇಳೆಕಾಳುಗಳು, ತರಕಾರಿಗಳು,
+                ಹಣ್ಣುಗಳು, ಹಾಲು ಮತ್ತು ಇತರ ಸೂಕ್ತ ಪೌಷ್ಟಿಕ
+                ಆಹಾರಗಳನ್ನು ನೀಡಿ. ಸಮತೋಲಿತ ಆಹಾರವು ಆರೋಗ್ಯಕರ
+                ಬೆಳವಣಿಗೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+            </p>
+
+        </div>
+
+        <!-- CARD 4 -->
+
+        <div class="growth-card">
+
+            <h2 class="en">4. Healthy Daily Habits</h2>
+
+            <h2 class="kn kannada" hidden>
+                4. ಆರೋಗ್ಯಕರ ದೈನಂದಿನ ಅಭ್ಯಾಸಗಳು
+            </h2>
+
+            <p class="en">
+                Encourage handwashing, clean drinking water,
+                proper sleep, active play and personal hygiene.
+                These habits help children stay healthy.
+            </p>
+
+            <p class="kn kannada" hidden>
+                ಕೈ ತೊಳೆಯುವುದು, ಶುದ್ಧ ನೀರು ಕುಡಿಯುವುದು,
+                ಸರಿಯಾದ ನಿದ್ರೆ, ಆಟವಾಡುವುದು ಮತ್ತು ವೈಯಕ್ತಿಕ
+                ಸ್ವಚ್ಛತೆಯ ಅಭ್ಯಾಸಗಳನ್ನು ಪ್ರೋತ್ಸಾಹಿಸಿ.
+                ಈ ಅಭ್ಯಾಸಗಳು ಮಕ್ಕಳ ಆರೋಗ್ಯವನ್ನು ಕಾಪಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.
+            </p>
+
+        </div>
+
+        <!-- CARD 5 -->
+
+        <div class="growth-card">
+
+            <h2 class="en">5. Love and Proper Care</h2>
+
+            <h2 class="kn kannada" hidden>
+                5. ಪ್ರೀತಿ ಮತ್ತು ಸರಿಯಾದ ಆರೈಕೆ
+            </h2>
+
+            <p class="en">
+                Children need love, attention, a safe environment
+                and encouragement. Talking, reading and playing
+                with children support their learning and development.
+            </p>
+
+            <p class="kn kannada" hidden>
+                ಮಕ್ಕಳಿಗೆ ಪ್ರೀತಿ, ಗಮನ, ಸುರಕ್ಷಿತ ವಾತಾವರಣ
+                ಮತ್ತು ಪ್ರೋತ್ಸಾಹ ಅಗತ್ಯ. ಮಕ್ಕಳೊಂದಿಗೆ ಮಾತನಾಡುವುದು,
+                ಓದುವುದು ಮತ್ತು ಆಟವಾಡುವುದು ಅವರ ಕಲಿಕೆ ಹಾಗೂ
+                ಬೆಳವಣಿಗೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+            </p>
+
+        </div>
+
+        <!-- CARD 6 -->
+
+        <div class="growth-card">
+
+            <h2 class="en">6. Regular Health Check-ups</h2>
+
+            <h2 class="kn kannada" hidden>
+                6. ನಿಯಮಿತ ಆರೋಗ್ಯ ತಪಾಸಣೆ
+            </h2>
+
+            <p class="en">
+                Take children for regular health check-ups.
+                Follow the recommended vaccination schedule.
+                Contact an Anganwadi worker or health professional
+                if you have concerns about a child's growth.
+            </p>
+
+            <p class="kn kannada" hidden>
+                ಮಕ್ಕಳನ್ನು ನಿಯಮಿತವಾಗಿ ಆರೋಗ್ಯ ತಪಾಸಣೆಗೆ ಕರೆದುಕೊಂಡು ಹೋಗಿ.
+                ಶಿಫಾರಸು ಮಾಡಲಾದ ಲಸಿಕಾ ವೇಳಾಪಟ್ಟಿಯನ್ನು ಅನುಸರಿಸಿ.
+                ಮಗುವಿನ ಬೆಳವಣಿಗೆಯ ಬಗ್ಗೆ ಯಾವುದೇ ಕಾಳಜಿ ಇದ್ದರೆ
+                ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆ ಅಥವಾ ಆರೋಗ್ಯ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- IMPORTANT NOTE -->
+
+    <div class="growth-note">
+
+        <h2 class="en">Important Note</h2>
+
+        <h2 class="kn kannada" hidden>
+            ಮುಖ್ಯ ಸೂಚನೆ
+        </h2>
+
+        <p class="en">
+            Every child grows differently. Height and weight
+            measurements should be recorded and interpreted
+            with the help of trained health workers. This page
+            provides general awareness and does not replace
+            professional health advice.
+        </p>
+
+        <p class="kn kannada" hidden>
+            ಪ್ರತಿಯೊಂದು ಮಗುವಿನ ಬೆಳವಣಿಗೆ ವಿಭಿನ್ನವಾಗಿರುತ್ತದೆ.
+            ಎತ್ತರ ಮತ್ತು ತೂಕದ ಅಳತೆಗಳನ್ನು ತರಬೇತಿ ಪಡೆದ
+            ಆರೋಗ್ಯ ಕಾರ್ಯಕರ್ತರ ಸಹಾಯದಿಂದ ದಾಖಲಿಸಿ ಮತ್ತು
+            ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ. ಈ ಪುಟವು ಸಾಮಾನ್ಯ ಅರಿವಿಗಾಗಿ
+            ಮಾತ್ರವಾಗಿದ್ದು, ಆರೋಗ್ಯ ತಜ್ಞರ ಸಲಹೆಗೆ ಪರ್ಯಾಯವಲ್ಲ.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        <span class="en">
+            Diet and Nutrition Awareness Tool for Anganwadi Children
+        </span>
+
+        <span class="kn" hidden>
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+        </span>
+    </h3>
+
+    <p>
+        <span class="en">Healthy Food – Healthy Life 💚</span>
+        <span class="kn" hidden>
+            ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚
+        </span>
+    </p>
+
+    <p>© 2026</p>
+
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.querySelectorAll(".en").forEach(function(element) {
+        element.hidden = (language !== "en");
+    });
+
+    document.querySelectorAll(".kn").forEach(function(element) {
+        element.hidden = (language !== "kn");
+    });
+
+    document.documentElement.lang = language;
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

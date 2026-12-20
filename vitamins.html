@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vitamins and Minerals Guide | ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಾಂಶಗಳು</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf7ef;
+    color: #34443a;
+}
+
+body.kn {
+    font-family: "Noto Sans Kannada", Arial, sans-serif;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 6%;
+    background: white;
+    color: #285c40;
+    font-weight: 600;
+}
+
+.language-box button {
+    padding: 9px 17px;
+    border: 1px solid #79a878;
+    border-radius: 25px;
+    background: #e7f0e3;
+    color: #285c40;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.language-box button.active,
+.language-box button:hover {
+    background: #285c40;
+    color: white;
+}
+
+/* HEADER */
+
+.nutrition-header {
+    display: block;
+    width: 100%;
+    background: linear-gradient(120deg, #19442e, #285c40, #79a878);
+    color: white;
+    text-align: center;
+    padding: 42px 20px;
+}
+
+.nutrition-header h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.nutrition-header p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #19442e;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 12px 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    font-size: 13px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav a.current-page {
+    background: #79a878;
+    color: #173c29;
+}
+
+/* MAIN CONTAINER */
+
+.nutrition-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 22px;
+}
+
+.nutrition-intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.nutrition-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.nutrition-intro h2 {
+    color: #285c40;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.nutrition-intro p {
+    color: #68776b;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* VITAMIN AND MINERAL CARDS */
+
+.info-section {
+    margin-top: 40px;
+}
+
+.info-section > h2 {
+    text-align: center;
+    color: #285c40;
+    font-size: 27px;
+    margin-bottom: 22px;
+}
+
+.nutrient-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 20px;
+}
+
+.nutrient-card {
+    background: white;
+    border: 1px solid #e3eadf;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 5px 14px rgba(30,70,43,0.05);
+    transition: 0.25s;
+}
+
+.nutrient-card:hover {
+    transform: translateY(-4px);
+    border-color: #79a878;
+}
+
+.nutrient-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.nutrient-card h3 {
+    color: #285c40;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.nutrient-card p {
+    color: #68776b;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 8px;
+}
+
+/* HEALTHY FOOD MESSAGE */
+
+.nutrition-note {
+    margin-top: 40px;
+    padding: 27px;
+    border-radius: 20px;
+    background: linear-gradient(120deg,#e7f0e3,#faf1dc);
+    border-left: 6px solid #79a878;
+    text-align: center;
+}
+
+.nutrition-note h3 {
+    color: #285c40;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.nutrition-note p {
+    color: #536758;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+
+    .nutrient-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:650px) {
+
+    .language-box {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nutrition-header {
+        padding: 32px 15px;
+    }
+
+    .nutrition-container {
+        margin: 35px auto;
+        padding: 0 13px;
+    }
+
+    .nutrition-intro h2 {
+        font-size: 25px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 9px;
+    }
+
+    .nutrition-note {
+        padding: 22px 16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE SELECTOR -->
+
+<div class="language-box">
+
+    <span id="languageTitle">🌐 Language:</span>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<!-- HEADER -->
+
+<header class="nutrition-header">
+
+    <h1>
+        <span class="en">🌿 Vitamins and Minerals Guide</span>
+        <span class="kn" hidden>🌿 ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಾಂಶಗಳ ಮಾರ್ಗದರ್ಶಿ</span>
+    </h1>
+
+    <p class="en">Know Your Vitamins, Know Your Minerals</p>
+
+    <p class="kn" hidden>
+        ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಾಂಶಗಳ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ
+    </p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="home.html">
+        <span class="en">Home</span>
+        <span class="kn" hidden>ಮುಖಪುಟ</span>
+    </a>
+
+    <a href="foodgroups.html">
+        <span class="en">Food Groups</span>
+        <span class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</span>
+    </a>
+
+    <a href="nutrition.html">
+        <span class="en">Nutrition</span>
+        <span class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ</span>
+    </a>
+
+    <a href="recipes.html">
+        <span class="en">Recipes</span>
+        <span class="kn" hidden>ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+    </a>
+
+    <a href="weeklymenu.html">
+        <span class="en">Weekly Menu</span>
+        <span class="kn" hidden>ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+    </a>
+
+    <a href="calculator.html">
+        <span class="en">Quantity Calculator</span>
+        <span class="kn" hidden>ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </a>
+
+    <a href="healthytips.html">
+        <span class="en">Healthy Food Tips</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</span>
+    </a>
+
+    <a href="childgrowth.html">
+        <span class="en">Child Growth</span>
+        <span class="kn" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</span>
+    </a>
+
+    <a href="about.html">
+        <span class="en">About Us</span>
+        <span class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</span>
+    </a>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<main class="nutrition-container">
+
+    <section class="nutrition-intro">
+
+        <div class="nutrition-icon">🍎 🥕 🥛</div>
+
+        <h2>
+            <span class="en">Understanding Vitamins and Minerals</span>
+            <span class="kn" hidden>ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಾಂಶಗಳನ್ನು ತಿಳಿಯಿರಿ</span>
+        </h2>
+
+        <p class="en">
+            Vitamins and minerals are important nutrients that help
+            children grow, develop and stay healthy. Different foods
+            provide different nutrients needed by the body.
+        </p>
+
+        <p class="kn" hidden>
+            ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಾಂಶಗಳು ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ ಮತ್ತು ಆರೋಗ್ಯಕ್ಕೆ
+            ಸಹಾಯ ಮಾಡುವ ಪ್ರಮುಖ ಪೋಷಕಾಂಶಗಳಾಗಿವೆ. ವಿವಿಧ ಆಹಾರಗಳು ದೇಹಕ್ಕೆ
+            ಅಗತ್ಯವಾದ ಪೋಷಕಾಂಶಗಳನ್ನು ಒದಗಿಸುತ್ತವೆ.
+        </p>
+
+    </section>
+
+    <!-- IMPORTANT VITAMINS -->
+
+    <section class="info-section">
+
+        <h2>
+            <span class="en">🌈 Important Vitamins</span>
+            <span class="kn" hidden>🌈 ಪ್ರಮುಖ ಜೀವಸತ್ವಗಳು</span>
+        </h2>
+
+        <div class="nutrient-grid">
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🥕</div>
+
+                <h3>Vitamin A</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Carrot, pumpkin,
+                    sweet potato, spinach and mango.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಕ್ಯಾರೆಟ್, ಕುಂಬಳಕಾಯಿ,
+                    ಸಿಹಿ ಆಲೂಗಡ್ಡೆ, ಪಾಲಕ್ ಮತ್ತು ಮಾವಿನಹಣ್ಣು.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Supports eyesight,
+                    immunity and healthy growth.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ಕಣ್ಣಿನ ದೃಷ್ಟಿ,
+                    ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಮತ್ತು ಆರೋಗ್ಯಕರ ಬೆಳವಣಿಗೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🌾</div>
+
+                <h3>Vitamin B Complex</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Whole grains,
+                    pulses, milk, eggs and bananas.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಧಾನ್ಯಗಳು,
+                    ಬೇಳೆಕಾಳುಗಳು, ಹಾಲು, ಮೊಟ್ಟೆ ಮತ್ತು ಬಾಳೆಹಣ್ಣು.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Helps the body use
+                    energy from food and supports the nervous system.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ಆಹಾರದಿಂದ ಶಕ್ತಿ ಪಡೆಯಲು
+                    ಮತ್ತು ನರಮಂಡಲದ ಕಾರ್ಯಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🍊</div>
+
+                <h3>Vitamin C</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Orange, amla,
+                    guava, lemon and tomato.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಕಿತ್ತಳೆ, ನೆಲ್ಲಿಕಾಯಿ,
+                    ಸೀಬೆಹಣ್ಣು, ನಿಂಬೆ ಮತ್ತು ಟೊಮೆಟೊ.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Supports immunity,
+                    skin health and iron absorption.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ರೋಗನಿರೋಧಕ ಶಕ್ತಿ,
+                    ಚರ್ಮದ ಆರೋಗ್ಯ ಮತ್ತು ಕಬ್ಬಿಣದ ಹೀರಿಕೊಳ್ಳುವಿಕೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">☀️</div>
+
+                <h3>Vitamin D</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Fortified milk,
+                    egg yolk and some fish.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ವಿಟಮಿನ್ ಡಿ ಸೇರಿಸಿದ
+                    ಹಾಲು, ಮೊಟ್ಟೆಯ ಹಳದಿ ಭಾಗ ಮತ್ತು ಕೆಲವು ಮೀನುಗಳು.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Helps the body absorb
+                    calcium and supports bones and teeth.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ಕ್ಯಾಲ್ಸಿಯಂ ಹೀರಿಕೊಳ್ಳಲು
+                    ಮತ್ತು ಮೂಳೆ ಹಾಗೂ ಹಲ್ಲುಗಳ ಆರೋಗ್ಯಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🥜</div>
+
+                <h3>Vitamin E</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Almonds,
+                    sunflower seeds and vegetable oils.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಬಾದಾಮಿ,
+                    ಸೂರ್ಯಕಾಂತಿ ಬೀಜಗಳು ಮತ್ತು ಸಸ್ಯಜನ್ಯ ಎಣ್ಣೆಗಳು.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Helps protect body
+                    cells and supports immunity.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ದೇಹದ ಜೀವಕೋಶಗಳನ್ನು
+                    ರಕ್ಷಿಸಲು ಮತ್ತು ರೋಗನಿರೋಧಕ ಶಕ್ತಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🥬</div>
+
+                <h3>Vitamin K</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Spinach, cabbage,
+                    broccoli and green leafy vegetables.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಪಾಲಕ್, ಎಲೆಕೋಸು,
+                    ಬ್ರೊಕೊಲಿ ಮತ್ತು ಹಸಿರು ಸೊಪ್ಪುಗಳು.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Helps normal blood
+                    clotting and supports bone health.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ರಕ್ತ ಹೆಪ್ಪುಗಟ್ಟುವಿಕೆ
+                    ಮತ್ತು ಮೂಳೆಗಳ ಆರೋಗ್ಯಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- IMPORTANT MINERALS -->
+
+    <section class="info-section">
+
+        <h2>
+            <span class="en">💚 Important Minerals</span>
+            <span class="kn" hidden>💚 ಪ್ರಮುಖ ಖನಿಜಾಂಶಗಳು</span>
+        </h2>
+
+        <div class="nutrient-grid">
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🥬</div>
+
+                <h3>Iron</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Green leafy
+                    vegetables, lentils, beans and meat.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಹಸಿರು ಸೊಪ್ಪುಗಳು,
+                    ಬೇಳೆಕಾಳುಗಳು, ಬೀನ್ಸ್ ಮತ್ತು ಮಾಂಸ.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Helps make haemoglobin
+                    and carry oxygen in the blood.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ಹಿಮೋಗ್ಲೋಬಿನ್ ತಯಾರಿಸಲು
+                    ಮತ್ತು ರಕ್ತದಲ್ಲಿ ಆಮ್ಲಜನಕ ಸಾಗಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🥛</div>
+
+                <h3>Calcium</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Milk, curd,
+                    ragi and sesame seeds.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಹಾಲು, ಮೊಸರು,
+                    ರಾಗಿ ಮತ್ತು ಎಳ್ಳು.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Supports strong
+                    bones and teeth.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ಬಲವಾದ ಮೂಳೆಗಳು
+                    ಮತ್ತು ಹಲ್ಲುಗಳ ಬೆಳವಣಿಗೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🫘</div>
+
+                <h3>Zinc</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Beans, chickpeas,
+                    nuts and seeds.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಬೀನ್ಸ್, ಕಡಲೆ,
+                    ಬೀಜಗಳು ಮತ್ತು ಒಣಹಣ್ಣುಗಳು.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Supports normal growth,
+                    immunity and wound healing.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ಸಾಮಾನ್ಯ ಬೆಳವಣಿಗೆ,
+                    ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ಮತ್ತು ಗಾಯ ಗುಣವಾಗಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+            <article class="nutrient-card">
+
+                <div class="nutrient-icon">🧂</div>
+
+                <h3>Iodine</h3>
+
+                <p class="en">
+                    <strong>Food Sources:</strong> Iodised salt,
+                    fish, milk and eggs.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಆಹಾರದ ಮೂಲಗಳು:</strong> ಅಯೋಡಿನ್ ಉಪ್ಪು,
+                    ಮೀನು, ಹಾಲು ಮತ್ತು ಮೊಟ್ಟೆ.
+                </p>
+
+                <p class="en">
+                    <strong>Benefits:</strong> Helps the thyroid
+                    gland work properly and supports growth.
+                </p>
+
+                <p class="kn" hidden>
+                    <strong>ಪ್ರಯೋಜನಗಳು:</strong> ಥೈರಾಯ್ಡ್ ಗ್ರಂಥಿಯ
+                    ಕಾರ್ಯ ಮತ್ತು ಬೆಳವಣಿಗೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- HEALTHY FOOD MESSAGE -->
+
+    <section class="nutrition-note">
+
+        <h3>
+            <span class="en">💚 Eat a Variety of Nutritious Foods</span>
+            <span class="kn" hidden>💚 ವಿವಿಧ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳನ್ನು ಸೇವಿಸಿ</span>
+        </h3>
+
+        <p class="en">
+            Include cereals, pulses, fruits, vegetables, milk and
+            other suitable foods in children's meals to provide
+            different vitamins and minerals. Supplements should
+            only be given when advised by a qualified health professional.
+        </p>
+
+        <p class="kn" hidden>
+            ವಿವಿಧ ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಾಂಶಗಳನ್ನು ಒದಗಿಸಲು ಮಕ್ಕಳ ಊಟದಲ್ಲಿ
+            ಧಾನ್ಯಗಳು, ಬೇಳೆಕಾಳುಗಳು, ಹಣ್ಣುಗಳು, ತರಕಾರಿಗಳು, ಹಾಲು ಮತ್ತು
+            ಇತರ ಸೂಕ್ತ ಆಹಾರಗಳನ್ನು ಸೇರಿಸಿ. ಆರೋಗ್ಯ ತಜ್ಞರ ಸಲಹೆಯ ಮೇರೆಗೆ
+            ಮಾತ್ರ ಪೂರಕಗಳನ್ನು ನೀಡಬೇಕು.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        <span class="en">
+            Diet and Nutrition Awareness Tool for Anganwadi Children
+        </span>
+
+        <span class="kn" hidden>
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+        </span>
+    </h3>
+
+    <p class="en">
+        Healthy Food – Healthy Life 💚
+    </p>
+
+    <p class="kn" hidden>
+        ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚
+    </p>
+
+    <p>© 2026</p>
+
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.body.classList.toggle("kn", language === "kn");
+
+    document.querySelectorAll(".en").forEach(function(element) {
+        element.hidden = language !== "en";
+    });
+
+    document.querySelectorAll(".kn").forEach(function(element) {
+        element.hidden = language !== "kn";
+    });
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

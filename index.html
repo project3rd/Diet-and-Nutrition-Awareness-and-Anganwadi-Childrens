@@ -1,0 +1,1055 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Diet & Nutrition Awareness | Anganwadi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Noto Sans Kannada', sans-serif;
+    color: #24543b;
+    background: #f8faf4;
+}
+
+header {
+    min-height: 100px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    background: #edf5e7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+}
+
+.logo h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #205c3e;
+}
+
+.logo p {
+    font-size: 12px;
+    color: #7e8a80;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #28543c;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #cf7446;
+}
+
+.language-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.language-box select {
+    padding: 12px 17px;
+    border: 1px solid #e3e9e0;
+    border-radius: 15px;
+    background: white;
+    color: #315b45;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 780px;
+    padding: 65px 5%;
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    align-items: center;
+    gap: 55px;
+    background: linear-gradient(
+        110deg,
+        #f0f9e9 0%,
+        #fff9e9 52%,
+        #ffead9 100%
+    );
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 4.6vw, 74px);
+    line-height: 1.12;
+    font-weight: 800;
+    color: #175c3e;
+    margin-bottom: 27px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #d75e32;
+}
+
+.subtitle {
+    color: #c85e37;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.description {
+    color: #606c64;
+    font-size: 18px;
+    line-height: 1.85;
+    max-width: 760px;
+    margin-bottom: 23px;
+}
+
+.start-btn {
+    display: inline-block;
+    background: #18744c;
+    color: white;
+    text-decoration: none;
+    padding: 19px 35px;
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(24,116,76,0.15);
+    transition: 0.3s;
+}
+
+.start-btn:hover {
+    background: #105b3b;
+    transform: translateY(-3px);
+}
+
+/* CHILDREN ILLUSTRATION */
+
+.hero-art {
+    background: white;
+    border-radius: 48px;
+    padding: 12px;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(70,70,40,0.08);
+    overflow: hidden;
+}
+
+.hero-art svg {
+    width: 100%;
+    display: block;
+    height: auto;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    color: #22543a;
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: #829086;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+/* INFORMATION CARDS */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.info-card {
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.035);
+    transition: 0.3s;
+}
+
+.info-card:hover,
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.big-emoji {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.info-card h3 {
+    color: #28583e;
+    font-size: 23px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.info-card p,
+.info-card li {
+    color: #77857a;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.info-card ul {
+    padding-left: 22px;
+}
+
+/* FEATURES */
+
+.features {
+    background: #f0f6eb;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    text-decoration: none;
+    padding: 35px;
+    border-radius: 22px;
+    transition: 0.3s;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.03);
+}
+
+.feature-icon {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    color: #28583e;
+    font-size: 23px;
+    margin-bottom: 13px;
+    font-weight: 700;
+}
+
+.feature-card p {
+    color: #839087;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* FOOD LIST */
+
+.food-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.food-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #627469;
+    font-size: 17px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+    line-height: 2;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+
+    header {
+        height: auto;
+        padding: 18px 4%;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 25px;
+        padding: 55px 5%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .subtitle {
+        font-size: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+}
+
+@media(max-width: 700px) {
+
+    header {
+        justify-content: space-between;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        order: 3;
+    }
+
+    .language-box {
+        font-size: 11px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-art {
+        border-radius: 30px;
+    }
+
+    .info-grid,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 60px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .section-heading p {
+        font-size: 16px;
+    }
+
+    .info-card h3,
+    .feature-card h3 {
+        font-size: 21px;
+    }
+
+    footer h3 {
+        font-size: 18px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        <div class="logo-icon">🌿</div>
+
+        <div>
+            <h2 class="en">Anganwadi</h2>
+            <h2 class="kn" hidden>ಅಂಗನವಾಡಿ</h2>
+
+            <p class="en">Healthy Child, Bright Future</p>
+            <p class="kn" hidden>ಆರೋಗ್ಯಕರ ಮಗು, ಉಜ್ವಲ ಭವಿಷ್ಯ</p>
+        </div>
+    </div>
+
+    <nav>
+
+        <a href="home.html">
+            <span class="en">Home</span>
+            <span class="kn" hidden>ಮುಖಪುಟ</span>
+        </a>
+
+        <a href="about.html">
+            <span class="en">About Us</span>
+            <span class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</span>
+        </a>
+
+        <a href="nutrition.html">
+            <span class="en">Nutrition</span>
+            <span class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ</span>
+        </a>
+
+        <a href="foodgroups.html">
+            <span class="en">Food Groups</span>
+            <span class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</span>
+        </a>
+
+        <a href="healthytips.html">
+            <span class="en">Health Tips</span>
+            <span class="kn" hidden>ಆರೋಗ್ಯ ಸಲಹೆಗಳು</span>
+        </a>
+
+    </nav>
+
+    <div class="language-box">
+
+        <span class="en">🌐 Language</span>
+        <span class="kn" hidden>🌐 ಭಾಷೆ</span>
+
+        <select id="languageSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="kn">ಕನ್ನಡ</option>
+        </select>
+
+    </div>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1 class="en">
+            Diet & Nutrition Awareness Tool for
+            <span>Anganwadi Children</span>
+        </h1>
+
+        <h1 class="kn" hidden>
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು
+            <span>ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ</span>
+        </h1>
+
+        <p class="subtitle en">
+            Healthy Food, Happy Childhood! 💚
+        </p>
+
+        <p class="subtitle kn" hidden>
+            ಆರೋಗ್ಯಕರ ಆಹಾರ, ಸಂತೋಷದ ಬಾಲ್ಯ! 💚
+        </p>
+
+        <p class="description en">
+            Welcome to our Diet and Nutrition Awareness Tool.
+            Explore healthy food, food groups, nutrition,
+            healthy recipes and children's growth.
+            This website supports Anganwadi workers,
+            parents and caregivers in understanding
+            the importance of balanced nutrition for children.
+        </p>
+
+        <p class="description kn" hidden>
+            ನಮ್ಮ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನಕ್ಕೆ ಸ್ವಾಗತ.
+            ಆರೋಗ್ಯಕರ ಆಹಾರ, ಆಹಾರ ಗುಂಪುಗಳು, ಪೌಷ್ಟಿಕಾಂಶ,
+            ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು ಮತ್ತು ಮಕ್ಕಳ ಬೆಳವಣಿಗೆಯ
+            ಬಗ್ಗೆ ಉಪಯುಕ್ತ ಮಾಹಿತಿಯನ್ನು ಇಲ್ಲಿ ತಿಳಿಯಿರಿ.
+        </p>
+
+        <a href="home.html" class="start-btn en">
+            Explore Website ➜
+        </a>
+
+        <a href="home.html" class="start-btn kn" hidden>
+            ವೆಬ್‌ಸೈಟ್ ವೀಕ್ಷಿಸಿ ➜
+        </a>
+
+    </div>
+
+    <!-- CHILDREN AND HEALTHY FOOD ILLUSTRATION -->
+
+    <div class="hero-art">
+
+        <svg viewBox="0 0 600 500"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+                <linearGradient id="pictureBg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#fff9e7"/>
+                </linearGradient>
+
+                <linearGradient id="greenBanner" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#16804b"/>
+                    <stop offset="100%" stop-color="#299b53"/>
+                </linearGradient>
+            </defs>
+
+            <rect width="600" height="500" rx="38" fill="url(#pictureBg)"/>
+
+            <circle cx="300" cy="230" r="190" fill="#f0f8e9"/>
+
+            <!-- LEAVES -->
+
+            <g fill="#91ce42">
+                <ellipse cx="65" cy="125" rx="10" ry="28" transform="rotate(-35 65 125)"/>
+                <ellipse cx="90" cy="105" rx="10" ry="23" transform="rotate(35 90 105)"/>
+                <ellipse cx="530" cy="120" rx="10" ry="28" transform="rotate(35 530 120)"/>
+                <ellipse cx="505" cy="98" rx="10" ry="23" transform="rotate(-35 505 98)"/>
+                <ellipse cx="42" cy="380" rx="12" ry="30" transform="rotate(-45 42 380)"/>
+                <ellipse cx="560" cy="375" rx="12" ry="30" transform="rotate(45 560 375)"/>
+            </g>
+
+            <!-- HEARTS -->
+
+            <g fill="#f28bab">
+                <path d="M118 72 C95 45 73 76 118 112 C163 76 141 45 118 72Z"/>
+                <path d="M470 63 C450 40 428 70 470 102 C512 70 490 40 470 63Z"/>
+            </g>
+
+            <!-- LEFT CHILD -->
+
+            <path d="M70 280 Q65 210 130 205 Q195 210 200 280 L195 365 L75 365Z" fill="#45b96b"/>
+            <rect x="115" y="187" width="35" height="35" rx="12" fill="#e7a47b"/>
+            <circle cx="132" cy="153" r="57" fill="#edb48e"/>
+
+            <path d="M77 155 Q65 80 130 88 Q198 78 190 155 Q170 115 135 122 Q100 113 77 155Z" fill="#493026"/>
+
+            <ellipse cx="112" cy="159" rx="7" ry="10" fill="#34231f"/>
+            <ellipse cx="153" cy="159" rx="7" ry="10" fill="#34231f"/>
+            <circle cx="114" cy="156" r="2.5" fill="white"/>
+            <circle cx="155" cy="156" r="2.5" fill="white"/>
+            <path d="M112 180 Q132 204 154 180" fill="none" stroke="#9b473b" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="94" cy="174" r="9" fill="#ef8c89" opacity=".6"/>
+            <circle cx="170" cy="174" r="9" fill="#ef8c89" opacity=".6"/>
+
+            <!-- MIDDLE GIRL -->
+
+            <path d="M205 260 Q205 175 300 178 Q395 175 395 260 L390 360 L210 360Z" fill="#f278a4"/>
+            <rect x="280" y="155" width="38" height="35" rx="12" fill="#edb18c"/>
+            <circle cx="300" cy="119" r="63" fill="#f0b992"/>
+
+            <path d="M236 123 Q220 42 299 48 Q385 40 365 132 Q344 90 302 91 Q260 85 236 123Z" fill="#503026"/>
+            <path d="M245 83 Q300 24 356 80" fill="none" stroke="#ee5b94" stroke-width="13"/>
+            <circle cx="242" cy="95" r="13" fill="#ef6698"/>
+
+            <ellipse cx="278" cy="124" rx="8" ry="11" fill="#33221d"/>
+            <ellipse cx="323" cy="124" rx="8" ry="11" fill="#33221d"/>
+            <circle cx="280" cy="120" r="3" fill="white"/>
+            <circle cx="325" cy="120" r="3" fill="white"/>
+            <path d="M275 145 Q300 175 327 145" fill="#a84440"/>
+            <circle cx="258" cy="144" r="9" fill="#ef8d91" opacity=".6"/>
+            <circle cx="342" cy="144" r="9" fill="#ef8d91" opacity=".6"/>
+
+            <!-- RIGHT CHILD -->
+
+            <path d="M400 280 Q400 215 470 210 Q535 215 540 280 L535 365 L405 365Z" fill="#f6bd45"/>
+            <rect x="453" y="190" width="35" height="35" rx="12" fill="#e9ae84"/>
+            <circle cx="470" cy="155" r="55" fill="#e9ad84"/>
+
+            <path d="M416 158 Q410 85 475 92 Q540 83 530 155 Q500 120 474 122 Q444 117 416 158Z" fill="#51352b"/>
+            <ellipse cx="431" cy="148" rx="14" ry="34" fill="#51352b"/>
+            <ellipse cx="513" cy="148" rx="14" ry="34" fill="#51352b"/>
+
+            <ellipse cx="450" cy="159" rx="7" ry="10" fill="#34231f"/>
+            <ellipse cx="490" cy="159" rx="7" ry="10" fill="#34231f"/>
+            <circle cx="452" cy="156" r="2.5" fill="white"/>
+            <circle cx="492" cy="156" r="2.5" fill="white"/>
+            <path d="M450 180 Q470 205 491 180" fill="none" stroke="#9b473b" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- FRONT CHILD -->
+
+            <path d="M220 315 Q225 265 300 265 Q375 265 380 315 L375 375 L225 375Z" fill="#459bc5"/>
+            <rect x="280" y="245" width="38" height="28" rx="10" fill="#e7aa84"/>
+            <circle cx="300" cy="230" r="47" fill="#edb28b"/>
+            <path d="M254 224 Q247 169 301 175 Q350 168 347 224 Q324 197 302 201 Q277 194 254 224Z" fill="#503027"/>
+            <ellipse cx="284" cy="230" rx="6" ry="9" fill="#30201b"/>
+            <ellipse cx="317" cy="230" rx="6" ry="9" fill="#30201b"/>
+            <path d="M284 249 Q300 268 317 249" fill="none" stroke="#99463d" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- MILK GLASS -->
+
+            <path d="M60 310 L112 310 L106 398 Q103 407 95 407 L77 407 Q68 407 66 398Z" fill="#b8e5f4" stroke="#65b8db" stroke-width="4"/>
+            <path d="M66 340 L106 340 L102 395 L76 395Z" fill="white" opacity=".9"/>
+            <ellipse cx="86" cy="310" rx="26" ry="7" fill="white" stroke="#65b8db" stroke-width="3"/>
+
+            <!-- FOOD PLATE -->
+
+            <ellipse cx="305" cy="380" rx="220" ry="55" fill="#d9e9ef"/>
+            <ellipse cx="305" cy="370" rx="215" ry="51" fill="white" stroke="#b5d4e0" stroke-width="5"/>
+            <ellipse cx="305" cy="370" rx="190" ry="35" fill="#edf5dc"/>
+
+            <!-- RICE -->
+
+            <g fill="white">
+                <ellipse cx="375" cy="360" rx="25" ry="12"/>
+                <ellipse cx="390" cy="369" rx="22" ry="11"/>
+                <ellipse cx="355" cy="371" rx="20" ry="10"/>
+                <ellipse cx="400" cy="354" rx="17" ry="10"/>
+            </g>
+
+            <!-- CARROTS -->
+
+            <path d="M225 345 L315 375 L305 389 L218 357Z" fill="#f59b36"/>
+            <path d="M242 346 L270 333 L278 341 L253 354Z" fill="#79b84d"/>
+            <path d="M215 365 L295 382 L288 395 L210 378Z" fill="#ef9b35"/>
+
+            <!-- APPLE -->
+
+            <circle cx="174" cy="365" r="29" fill="#ed3f36"/>
+            <path d="M174 338 Q178 325 188 328" stroke="#477d38" stroke-width="5" fill="none"/>
+            <ellipse cx="185" cy="329" rx="8" ry="5" fill="#68a64b"/>
+
+            <!-- BROCCOLI -->
+
+            <circle cx="325" cy="340" r="18" fill="#58a947"/>
+            <circle cx="345" cy="335" r="18" fill="#65b54e"/>
+            <circle cx="335" cy="324" r="16" fill="#75bd55"/>
+
+            <!-- BANNER -->
+
+            <rect x="82" y="415" width="436" height="66" rx="33" fill="url(#greenBanner)"/>
+
+            <text x="300" y="458"
+                  font-family="Poppins, sans-serif"
+                  font-size="25"
+                  font-weight="800"
+                  text-anchor="middle"
+                  fill="white">
+                Eat Healthy, Grow Healthy!
+            </text>
+
+            <g fill="#f5c63d">
+                <ellipse cx="55" cy="425" rx="7" ry="16" transform="rotate(-45 55 425)"/>
+                <ellipse cx="545" cy="425" rx="7" ry="16" transform="rotate(45 545 425)"/>
+            </g>
+
+        </svg>
+
+    </div>
+
+</section>
+
+<!-- BUILDING A HEALTHY FUTURE -->
+
+<section class="section information">
+
+    <div class="section-heading">
+
+        <h2 class="en">Building a Healthy Future 💚</h2>
+        <h2 class="kn" hidden>ಆರೋಗ್ಯಕರ ಭವಿಷ್ಯವನ್ನು ನಿರ್ಮಿಸೋಣ 💚</h2>
+
+        <p class="en">
+            Good nutrition is the foundation of a healthy childhood.
+        </p>
+
+        <p class="kn" hidden>
+            ಉತ್ತಮ ಪೌಷ್ಟಿಕಾಂಶವು ಆರೋಗ್ಯಕರ ಬಾಲ್ಯದ ಅಡಿಪಾಯವಾಗಿದೆ.
+        </p>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <div class="big-emoji">🥗</div>
+
+            <h3 class="en">Balanced Nutrition</h3>
+            <h3 class="kn" hidden>ಸಮತೋಲಿತ ಪೌಷ್ಟಿಕಾಂಶ</h3>
+
+            <p class="en">
+                Learn about different nutritious foods and the importance of a balanced diet.
+            </p>
+
+            <p class="kn" hidden>
+                ವಿವಿಧ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳು ಮತ್ತು ಸಮತೋಲಿತ ಆಹಾರದ ಮಹತ್ವವನ್ನು ತಿಳಿಯಿರಿ.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="big-emoji">🍎</div>
+
+            <h3 class="en">Healthy Food Habits</h3>
+            <h3 class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ ಪದ್ಧತಿ</h3>
+
+            <p class="en">
+                Encourage healthy eating habits through nutritious food choices.
+            </p>
+
+            <p class="kn" hidden>
+                ಪೌಷ್ಟಿಕ ಆಹಾರದ ಆಯ್ಕೆಗಳ ಮೂಲಕ ಆರೋಗ್ಯಕರ ಆಹಾರ ಪದ್ಧತಿಯನ್ನು ಬೆಳೆಸಿರಿ.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="big-emoji">👧</div>
+
+            <h3 class="en">Healthy Child Growth</h3>
+            <h3 class="kn" hidden>ಮಕ್ಕಳ ಆರೋಗ್ಯಕರ ಬೆಳವಣಿಗೆ</h3>
+
+            <p class="en">
+                Understand the importance of proper child growth and development.
+            </p>
+
+            <p class="kn" hidden>
+                ಮಕ್ಕಳ ಸರಿಯಾದ ಬೆಳವಣಿಗೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿಯ ಮಹತ್ವವನ್ನು ತಿಳಿಯಿರಿ.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPLORE OUR WEBSITE -->
+
+<section class="section features">
+
+    <div class="section-heading">
+
+        <h2 class="en">Explore Our Website 🌱</h2>
+        <h2 class="kn" hidden>ನಮ್ಮ ವೆಬ್‌ಸೈಟ್ ಅನ್ವೇಷಿಸಿ 🌱</h2>
+
+        <p class="en">
+            Discover useful information for a healthy childhood.
+        </p>
+
+        <p class="kn" hidden>
+            ಆರೋಗ್ಯಕರ ಬಾಲ್ಯಕ್ಕಾಗಿ ಉಪಯುಕ್ತ ಮಾಹಿತಿಯನ್ನು ತಿಳಿಯಿರಿ.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <a href="about.html" class="feature-card">
+            <div class="feature-icon">🏠</div>
+
+            <h3 class="en">About Us</h3>
+            <h3 class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</h3>
+
+            <p class="en">
+                Know about our Anganwadi nutrition awareness project.
+            </p>
+
+            <p class="kn" hidden>
+                ನಮ್ಮ ಅಂಗನವಾಡಿ ಪೌಷ್ಟಿಕಾಂಶ ಯೋಜನೆಯ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ.
+            </p>
+        </a>
+
+        <a href="nutrition.html" class="feature-card">
+            <div class="feature-icon">🍎</div>
+
+            <h3 class="en">Nutrition Guide</h3>
+            <h3 class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ ಮಾರ್ಗದರ್ಶಿ</h3>
+
+            <p class="en">
+                Learn about essential nutrients and healthy food choices.
+            </p>
+
+            <p class="kn" hidden>
+                ಅಗತ್ಯ ಪೋಷಕಾಂಶಗಳು ಮತ್ತು ಆರೋಗ್ಯಕರ ಆಹಾರದ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ.
+            </p>
+        </a>
+
+        <a href="foodgroups.html" class="feature-card">
+            <div class="feature-icon">🥦</div>
+
+            <h3 class="en">Food Groups</h3>
+            <h3 class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</h3>
+
+            <p class="en">
+                Explore different food groups and their nutritional benefits.
+            </p>
+
+            <p class="kn" hidden>
+                ವಿವಿಧ ಆಹಾರ ಗುಂಪುಗಳು ಮತ್ತು ಅವುಗಳ ಪ್ರಯೋಜನಗಳನ್ನು ತಿಳಿಯಿರಿ.
+            </p>
+        </a>
+
+        <a href="healthytips.html" class="feature-card">
+            <div class="feature-icon">❤️</div>
+
+            <h3 class="en">Child Health Tips</h3>
+            <h3 class="kn" hidden>ಮಕ್ಕಳ ಆರೋಗ್ಯ ಸಲಹೆಗಳು</h3>
+
+            <p class="en">
+                Discover simple habits for healthy and happy children.
+            </p>
+
+            <p class="kn" hidden>
+                ಆರೋಗ್ಯಕರ ಮತ್ತು ಸಂತೋಷದ ಮಕ್ಕಳಿಗಾಗಿ ಸರಳ ಅಭ್ಯಾಸಗಳನ್ನು ತಿಳಿಯಿರಿ.
+            </p>
+        </a>
+
+        <a href="childgrowth.html" class="feature-card">
+            <div class="feature-icon">📏</div>
+
+            <h3 class="en">Child Growth</h3>
+            <h3 class="kn" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</h3>
+
+            <p class="en">
+                Understand child growth and development monitoring.
+            </p>
+
+            <p class="kn" hidden>
+                ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿಯ ಮೇಲ್ವಿಚಾರಣೆಯನ್ನು ತಿಳಿಯಿರಿ.
+            </p>
+        </a>
+
+        <a href="recipes.html" class="feature-card">
+            <div class="feature-icon">🍲</div>
+
+            <h3 class="en">Healthy Recipes</h3>
+            <h3 class="kn" hidden>ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು</h3>
+
+            <p class="en">
+                Explore nutritious and simple food recipes for children.
+            </p>
+
+            <p class="kn" hidden>
+                ಮಕ್ಕಳಿಗಾಗಿ ಪೌಷ್ಟಿಕ ಮತ್ತು ಸರಳ ಆಹಾರ ಪದಾರ್ಥಗಳನ್ನು ತಿಳಿಯಿರಿ.
+            </p>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- WHY NUTRITION MATTERS -->
+
+<section class="section information">
+
+    <div class="section-heading">
+
+        <h2 class="en">Why Nutrition Matters? 💚</h2>
+        <h2 class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ ಏಕೆ ಮುಖ್ಯ? 💚</h2>
+
+        <p class="en">
+            Good nutrition helps children grow healthy and strong.
+        </p>
+
+        <p class="kn" hidden>
+            ಉತ್ತಮ ಪೌಷ್ಟಿಕಾಂಶವು ಮಕ್ಕಳು ಆರೋಗ್ಯವಾಗಿ ಮತ್ತು ಬಲವಾಗಿ ಬೆಳೆಯಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+        </p>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+
+            <div class="big-emoji">👧🥛</div>
+
+            <h3 class="en">Importance of Nutrition</h3>
+            <h3 class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶದ ಮಹತ್ವ</h3>
+
+            <ul class="en">
+                <li>Supports proper growth and development.</li>
+                <li>Helps maintain good health.</li>
+                <li>Supports learning and activity.</li>
+                <li>Provides energy for daily activities.</li>
+            </ul>
+
+            <ul class="kn" hidden>
+                <li>ಸರಿಯಾದ ಬೆಳವಣಿಗೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.</li>
+                <li>ಉತ್ತಮ ಆರೋಗ್ಯವನ್ನು ಕಾಪಾಡುತ್ತದೆ.</li>
+                <li>ಕಲಿಕೆ ಮತ್ತು ಚಟುವಟಿಕೆಗಳಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.</li>
+                <li>ದೈನಂದಿನ ಚಟುವಟಿಕೆಗಳಿಗೆ ಶಕ್ತಿ ನೀಡುತ್ತದೆ.</li>
+            </ul>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3 class="en">Healthy Food Choices 🍎</h3>
+            <h3 class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರದ ಆಯ್ಕೆಗಳು 🍎</h3>
+
+            <div class="food-list">
+
+                <div class="food-item">🍎
+                    <span class="en">Fruits</span>
+                    <span class="kn" hidden>ಹಣ್ಣುಗಳು</span>
+                </div>
+
+                <div class="food-item">🥦
+                    <span class="en">Vegetables</span>
+                    <span class="kn" hidden>ತರಕಾರಿಗಳು</span>
+                </div>
+
+                <div class="food-item">🥛
+                    <span class="en">Milk</span>
+                    <span class="kn" hidden>ಹಾಲು</span>
+                </div>
+
+                <div class="food-item">🌾
+                    <span class="en">Grains</span>
+                    <span class="kn" hidden>ಧಾನ್ಯಗಳು</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="big-emoji">👦🥗</div>
+
+            <h3 class="en">Healthy Tips</h3>
+            <h3 class="kn" hidden>ಆರೋಗ್ಯ ಸಲಹೆಗಳು</h3>
+
+            <ul class="en">
+                <li>Offer a variety of nutritious foods.</li>
+                <li>Encourage drinking safe water.</li>
+                <li>Wash hands before eating.</li>
+                <li>Attend regular health checkups.</li>
+            </ul>
+
+            <ul class="kn" hidden>
+                <li>ವಿವಿಧ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳನ್ನು ನೀಡಿ.</li>
+                <li>ಶುದ್ಧ ನೀರು ಕುಡಿಯಲು ಪ್ರೋತ್ಸಾಹಿಸಿ.</li>
+                <li>ಊಟದ ಮೊದಲು ಕೈಗಳನ್ನು ತೊಳೆಯಿರಿ.</li>
+                <li>ನಿಯಮಿತ ಆರೋಗ್ಯ ತಪಾಸಣೆ ಮಾಡಿಸಿ.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3 class="en">
+        Diet and Nutrition Awareness Tool for Anganwadi Children
+    </h3>
+
+    <h3 class="kn" hidden>
+        ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+    </h3>
+
+    <p class="en">
+        Healthy Food – Healthy Life 💚
+    </p>
+
+    <p class="kn" hidden>
+        ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚
+    </p>
+
+    <p>© 2026</p>
+
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.querySelectorAll(".en").forEach(function(element) {
+        element.hidden = language !== "en";
+    });
+
+    document.querySelectorAll(".kn").forEach(function(element) {
+        element.hidden = language !== "kn";
+    });
+
+    document.documentElement.lang = language;
+
+    document.getElementById("languageSelect").value = language;
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage = localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

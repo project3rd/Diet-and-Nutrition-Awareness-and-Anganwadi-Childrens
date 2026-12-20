@@ -1,0 +1,952 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Healthy Recipes | ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.recipe-container {
+    display: block !important;
+    width: 100%;
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.recipe-container > h2 {
+    text-align: center;
+    color: #367b39;
+    font-size: 30px;
+}
+
+.recipe-intro {
+    text-align: center;
+    line-height: 1.8;
+    font-size: 17px;
+    margin: 15px auto;
+}
+
+.member-calculator {
+    background: #f0f8ed;
+    padding: 20px;
+    margin: 25px auto;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 650px;
+    border: 1px solid #cbdcc6;
+}
+
+.member-calculator h3 {
+    color: #367b39;
+}
+
+.member-calculator label {
+    display: block;
+    margin: 12px;
+}
+
+.member-calculator input {
+    width: 110px;
+    padding: 10px;
+    margin: 10px;
+    font-size: 18px;
+    border: 1px solid #367b39;
+    border-radius: 7px;
+    text-align: center;
+}
+
+#memberMessage {
+    color: #367b39;
+    font-weight: bold;
+}
+
+.recipe-grid {
+    display: grid !important;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 30px auto;
+    box-sizing: border-box;
+}
+
+.recipe-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #ccc;
+    scroll-margin-top: 20px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.recipe-card h2,
+.recipe-card h3 {
+    color: #367b39;
+}
+
+.recipe-card h2 {
+    text-align: center;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.recipe-card h3 {
+    margin-top: 20px;
+}
+
+.recipe-card li,
+.recipe-card p {
+    line-height: 1.8;
+}
+
+.nutrition-box {
+    background: #f0f8ed;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border-left: 5px solid #367b39;
+    overflow-x: auto;
+}
+
+.nutrition-box h3 {
+    margin-top: 5px;
+}
+
+.nutrition-box table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: white;
+}
+
+.nutrition-box th,
+.nutrition-box td {
+    border: 1px solid #cbdcc6;
+    padding: 9px 5px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.nutrition-box th {
+    background: #dcefd7;
+    color: #285d2b;
+}
+
+.nutrition-note {
+    font-size: 13px;
+    color: #555;
+    margin-top: 10px;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    background: #ffffff;
+}
+
+.language-box span {
+    font-weight: bold;
+    color: #287a45;
+    font-size: 16px;
+}
+
+.language-box button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: #287a45;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.language-box button.active {
+    background: #287a45;
+    color: white;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body.kn {
+    font-family: 'Noto Sans Kannada', sans-serif;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+    line-height: 2;
+}
+
+@media (max-width: 650px) {
+
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .language-box {
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .language-box button {
+        padding: 8px 12px;
+    }
+
+    .recipe-container {
+        padding: 12px;
+    }
+
+    .recipe-container > h2 {
+        font-size: 24px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="language-box">
+
+    <span id="languageTitle">🌐 Language:</span>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<header>
+
+    <h1>
+        <span class="en">Healthy Recipes</span>
+        <span class="kn">ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+    </h1>
+
+    <p class="en">Nutritious Lunch Recipes for Anganwadi Children</p>
+    <p class="kn">ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗೆ ಪೌಷ್ಟಿಕ ಮಧ್ಯಾಹ್ನದ ಊಟದ ವಿಧಾನಗಳು</p>
+
+</header>
+
+<nav>
+
+    <a href="home.html"><span class="en">Home</span><span class="kn">ಮುಖಪುಟ</span></a>
+
+    <a href="foodgroups.html"><span class="en">Food Groups</span><span class="kn">ಆಹಾರ ಗುಂಪುಗಳು</span></a>
+
+    <a href="nutrition.html"><span class="en">Nutrition</span><span class="kn">ಪೌಷ್ಟಿಕಾಂಶ</span></a>
+
+    <a href="recipes.html"><span class="en">Recipes</span><span class="kn">ಅಡುಗೆ ವಿಧಾನಗಳು</span></a>
+
+    <a href="weeklymenu.html"><span class="en">Weekly Menu</span><span class="kn">ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span></a>
+
+    <a href="calculator.html"><span class="en">Quantity Calculator</span><span class="kn">ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span></a>
+
+    <a href="healthytips.html"><span class="en">Healthy Food Tips</span><span class="kn">ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</span></a>
+
+    <a href="childgrowth.html"><span class="en">Child Growth</span><span class="kn">ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</span></a>
+
+    <a href="about.html"><span class="en">About Us</span><span class="kn">ನಮ್ಮ ಬಗ್ಗೆ</span></a>
+
+</nav>
+
+<div class="recipe-container">
+
+<h2>
+    <span class="en">Healthy Lunch Recipes</span>
+    <span class="kn">ಆರೋಗ್ಯಕರ ಮಧ್ಯಾಹ್ನದ ಊಟದ ವಿಧಾನಗಳು</span>
+</h2>
+
+<p class="recipe-intro">
+    <span class="en">Explore nutritious lunch recipes with ingredients and preparation methods.</span>
+    <span class="kn">ಪದಾರ್ಥಗಳು ಮತ್ತು ತಯಾರಿಸುವ ವಿಧಾನಗಳೊಂದಿಗೆ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳನ್ನು ತಿಳಿಯಿರಿ.</span>
+</p>
+
+<div class="member-calculator">
+
+    <h3>
+        <span class="en">Member Calculator</span>
+        <span class="kn">ಸದಸ್ಯರ ಲೆಕ್ಕಾಚಾರ</span>
+    </h3>
+
+    <label for="memberCount">
+        <span class="en">Enter Number of Members:</span>
+        <span class="kn">ಸದಸ್ಯರ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ:</span>
+    </label>
+
+    <input type="number" id="memberCount" value="20" min="1" step="1">
+
+    <p id="memberMessage"></p>
+
+</div>
+
+<div class="recipe-grid">
+
+<!-- MONDAY -->
+
+<div class="recipe-card">
+
+<h2>
+    <span class="en">Rice & Sambar</span>
+    <span class="kn">ಅನ್ನ ಮತ್ತು ಸಾಂಬಾರ್</span>
+</h2>
+
+<img src="images/sambar.jpg" alt="Rice and Sambar">
+
+<h3><span class="en">Ingredients</span><span class="kn">ಬೇಕಾಗುವ ಪದಾರ್ಥಗಳು</span></h3>
+
+<ul>
+<li data-en="Rice – 100 g" data-kn="ಅಕ್ಕಿ – 100 g">Rice – 100 g</li>
+<li data-en="Toor dal – 40 g" data-kn="ತೊಗರಿಬೇಳೆ – 40 g">Toor dal – 40 g</li>
+<li data-en="Carrot – 30 g" data-kn="ಕ್ಯಾರೆಟ್ – 30 g">Carrot – 30 g</li>
+<li data-en="Beans – 20 g" data-kn="ಬೀನ್ಸ್ – 20 g">Beans – 20 g</li>
+<li data-en="Tomato – 30 g" data-kn="ಟೊಮೆಟೊ – 30 g">Tomato – 30 g</li>
+<li data-en="Onion – 20 g" data-kn="ಈರುಳ್ಳಿ – 20 g">Onion – 20 g</li>
+<li data-en="Turmeric – a little" data-kn="ಸ್ವಲ್ಪ ಅರಿಶಿನ">Turmeric – a little</li>
+<li data-en="Oil – 5 ml" data-kn="ಎಣ್ಣೆ – 5 ml">Oil – 5 ml</li>
+<li data-en="Water – as required" data-kn="ಅಗತ್ಯವಿರುವಷ್ಟು ನೀರು">Water – as required</li>
+</ul>
+
+<h3><span class="en">Preparation</span><span class="kn">ತಯಾರಿಸುವ ವಿಧಾನ</span></h3>
+
+<p class="en">
+Wash and cook the rice separately. Cook toor dal until soft.
+Add chopped vegetables, turmeric and water. Cook well and prepare sambar.
+Serve the sambar with cooked rice.
+</p>
+
+<p class="kn">
+ಅಕ್ಕಿಯನ್ನು ತೊಳೆದು ಪ್ರತ್ಯೇಕವಾಗಿ ಬೇಯಿಸಿ.
+ತೊಗರಿಬೇಳೆಯನ್ನು ಮೃದುವಾಗುವವರೆಗೆ ಬೇಯಿಸಿ.
+ಕತ್ತರಿಸಿದ ತರಕಾರಿಗಳು, ಅರಿಶಿನ ಮತ್ತು ನೀರನ್ನು ಸೇರಿಸಿ ಸಾಂಬಾರ್ ತಯಾರಿಸಿ.
+ಬೇಯಿಸಿದ ಅನ್ನದೊಂದಿಗೆ ಸಾಂಬಾರ್ ಬಡಿಸಿ.
+</p>
+
+<div class="nutrition-box">
+
+<h3><span class="en">Nutrition Information</span><span class="kn">ಪೌಷ್ಟಿಕಾಂಶ ಮಾಹಿತಿ</span></h3>
+
+<p><b><span class="en">Per Serving</span><span class="kn">ಒಂದು ಸೇವನೆಗೆ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr><td>144 kcal</td><td>4.6 g</td><td>28.5 g</td><td>1.5 g</td></tr>
+</table>
+
+<p><b><span class="en">Total Recipe</span><span class="kn">ಒಟ್ಟು ಅಡುಗೆ ಪ್ರಮಾಣ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr>
+<td class="total-value" data-value="575" data-unit="kcal">575 kcal</td>
+<td class="total-value" data-value="18.5" data-unit="g">18.5 g</td>
+<td class="total-value" data-value="114" data-unit="g">114 g</td>
+<td class="total-value" data-value="6" data-unit="g">6 g</td>
+</tr>
+</table>
+
+<p class="nutrition-note"></p>
+
+</div>
+</div>
+
+<!-- TUESDAY -->
+
+<div class="recipe-card">
+
+<h2><span class="en">Vegetable Khichdi</span><span class="kn">ತರಕಾರಿ ಖಿಚಡಿ</span></h2>
+
+<img src="images/khichdi.jpg.jpeg" alt="Vegetable Khichdi">
+
+<h3><span class="en">Ingredients</span><span class="kn">ಬೇಕಾಗುವ ಪದಾರ್ಥಗಳು</span></h3>
+
+<ul>
+<li data-en="Rice – 60 g" data-kn="ಅಕ್ಕಿ – 60 g">Rice – 60 g</li>
+<li data-en="Moong dal – 40 g" data-kn="ಹೆಸರುಬೇಳೆ – 40 g">Moong dal – 40 g</li>
+<li data-en="Carrot – 30 g" data-kn="ಕ್ಯಾರೆಟ್ – 30 g">Carrot – 30 g</li>
+<li data-en="Beans – 20 g" data-kn="ಬೀನ್ಸ್ – 20 g">Beans – 20 g</li>
+<li data-en="Peas – 20 g" data-kn="ಬಟಾಣಿ – 20 g">Peas – 20 g</li>
+<li data-en="Turmeric – a little" data-kn="ಸ್ವಲ್ಪ ಅರಿಶಿನ">Turmeric – a little</li>
+<li data-en="Oil – 5 ml" data-kn="ಎಣ್ಣೆ – 5 ml">Oil – 5 ml</li>
+<li data-en="Water – as required" data-kn="ಅಗತ್ಯವಿರುವಷ್ಟು ನೀರು">Water – as required</li>
+</ul>
+
+<h3><span class="en">Preparation</span><span class="kn">ತಯಾರಿಸುವ ವಿಧಾನ</span></h3>
+
+<p class="en">
+Wash rice and moong dal. Add chopped vegetables, turmeric and water.
+Cook all ingredients together until soft. Mix well and serve warm.
+</p>
+
+<p class="kn">
+ಅಕ್ಕಿ ಮತ್ತು ಹೆಸರುಬೇಳೆಯನ್ನು ತೊಳೆಯಿರಿ.
+ಕತ್ತರಿಸಿದ ತರಕಾರಿಗಳು, ಅರಿಶಿನ ಮತ್ತು ನೀರನ್ನು ಸೇರಿಸಿ.
+ಎಲ್ಲಾ ಪದಾರ್ಥಗಳು ಮೃದುವಾಗುವವರೆಗೆ ಬೇಯಿಸಿ ಚೆನ್ನಾಗಿ ಮಿಶ್ರಣ ಮಾಡಿ ಬಡಿಸಿ.
+</p>
+
+<div class="nutrition-box">
+
+<h3><span class="en">Nutrition Information</span><span class="kn">ಪೌಷ್ಟಿಕಾಂಶ ಮಾಹಿತಿ</span></h3>
+
+<p><b><span class="en">Per Serving</span><span class="kn">ಒಂದು ಸೇವನೆಗೆ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr><td>108 kcal</td><td>4 g</td><td>20 g</td><td>1.5 g</td></tr>
+</table>
+
+<p><b><span class="en">Total Recipe</span><span class="kn">ಒಟ್ಟು ಅಡುಗೆ ಪ್ರಮಾಣ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr>
+<td class="total-value" data-value="433" data-unit="kcal">433 kcal</td>
+<td class="total-value" data-value="16" data-unit="g">16 g</td>
+<td class="total-value" data-value="80" data-unit="g">80 g</td>
+<td class="total-value" data-value="6" data-unit="g">6 g</td>
+</tr>
+</table>
+
+<p class="nutrition-note"></p>
+
+</div>
+</div>
+
+<!-- WEDNESDAY -->
+
+<div class="recipe-card">
+
+<h2><span class="en">Rice & Green Gram Dal</span><span class="kn">ಅನ್ನ ಮತ್ತು ಹೆಸರುಬೇಳೆ</span></h2>
+
+<img src="images/greenmoongdal.jpg" alt="Rice and Green Gram Dal">
+
+<h3><span class="en">Ingredients</span><span class="kn">ಬೇಕಾಗುವ ಪದಾರ್ಥಗಳು</span></h3>
+
+<ul>
+<li data-en="Rice – 100 g" data-kn="ಅಕ್ಕಿ – 100 g">Rice – 100 g</li>
+<li data-en="Green gram – 50 g" data-kn="ಹೆಸರುಕಾಳು – 50 g">Green gram – 50 g</li>
+<li data-en="Tomato – 30 g" data-kn="ಟೊಮೆಟೊ – 30 g">Tomato – 30 g</li>
+<li data-en="Onion – 20 g" data-kn="ಈರುಳ್ಳಿ – 20 g">Onion – 20 g</li>
+<li data-en="Turmeric – a little" data-kn="ಸ್ವಲ್ಪ ಅರಿಶಿನ">Turmeric – a little</li>
+<li data-en="Oil – 5 ml" data-kn="ಎಣ್ಣೆ – 5 ml">Oil – 5 ml</li>
+<li data-en="Cumin – a little" data-kn="ಸ್ವಲ್ಪ ಜೀರಿಗೆ">Cumin – a little</li>
+<li data-en="Water – as required" data-kn="ಅಗತ್ಯವಿರುವಷ್ಟು ನೀರು">Water – as required</li>
+</ul>
+
+<h3><span class="en">Preparation</span><span class="kn">ತಯಾರಿಸುವ ವಿಧಾನ</span></h3>
+
+<p class="en">
+Wash and cook the rice separately. Cook green gram until soft.
+Add chopped tomato, onion, turmeric and cumin.
+Cook well and serve with rice.
+</p>
+
+<p class="kn">
+ಅಕ್ಕಿಯನ್ನು ತೊಳೆದು ಪ್ರತ್ಯೇಕವಾಗಿ ಬೇಯಿಸಿ.
+ಹೆಸರುಕಾಳನ್ನು ಮೃದುವಾಗುವವರೆಗೆ ಬೇಯಿಸಿ.
+ಟೊಮೆಟೊ, ಈರುಳ್ಳಿ, ಅರಿಶಿನ ಮತ್ತು ಜೀರಿಗೆ ಸೇರಿಸಿ ಚೆನ್ನಾಗಿ ಬೇಯಿಸಿ.
+ಅನ್ನದೊಂದಿಗೆ ಬಡಿಸಿ.
+</p>
+
+<div class="nutrition-box">
+
+<h3><span class="en">Nutrition Information</span><span class="kn">ಪೌಷ್ಟಿಕಾಂಶ ಮಾಹಿತಿ</span></h3>
+
+<p><b><span class="en">Per Serving</span><span class="kn">ಒಂದು ಸೇವನೆಗೆ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr><td>160 kcal</td><td>5.5 g</td><td>31 g</td><td>1.5 g</td></tr>
+</table>
+
+<p><b><span class="en">Total Recipe</span><span class="kn">ಒಟ್ಟು ಅಡುಗೆ ಪ್ರಮಾಣ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr>
+<td class="total-value" data-value="640" data-unit="kcal">640 kcal</td>
+<td class="total-value" data-value="22" data-unit="g">22 g</td>
+<td class="total-value" data-value="124" data-unit="g">124 g</td>
+<td class="total-value" data-value="6" data-unit="g">6 g</td>
+</tr>
+</table>
+
+<p class="nutrition-note"></p>
+
+</div>
+</div>
+
+<!-- THURSDAY -->
+
+<div class="recipe-card">
+
+<h2><span class="en">Vegetable Pulao</span><span class="kn">ತರಕಾರಿ ಪಲಾವ್</span></h2>
+
+<img src="images/vegetablepulao.jpg" alt="Vegetable Pulao">
+
+<h3><span class="en">Ingredients</span><span class="kn">ಬೇಕಾಗುವ ಪದಾರ್ಥಗಳು</span></h3>
+
+<ul>
+<li data-en="Rice – 100 g" data-kn="ಅಕ್ಕಿ – 100 g">Rice – 100 g</li>
+<li data-en="Carrot – 30 g" data-kn="ಕ್ಯಾರೆಟ್ – 30 g">Carrot – 30 g</li>
+<li data-en="Beans – 20 g" data-kn="ಬೀನ್ಸ್ – 20 g">Beans – 20 g</li>
+<li data-en="Peas – 20 g" data-kn="ಬಟಾಣಿ – 20 g">Peas – 20 g</li>
+<li data-en="Onion – 20 g" data-kn="ಈರುಳ್ಳಿ – 20 g">Onion – 20 g</li>
+<li data-en="Tomato – 20 g" data-kn="ಟೊಮೆಟೊ – 20 g">Tomato – 20 g</li>
+<li data-en="Oil – 5 ml" data-kn="ಎಣ್ಣೆ – 5 ml">Oil – 5 ml</li>
+<li data-en="Mild spices – a little" data-kn="ಸ್ವಲ್ಪ ಸುವಾಸನೆಯ ಮಸಾಲೆ">Mild spices – a little</li>
+<li data-en="Water – as required" data-kn="ಅಗತ್ಯವಿರುವಷ್ಟು ನೀರು">Water – as required</li>
+</ul>
+
+<h3><span class="en">Preparation</span><span class="kn">ತಯಾರಿಸುವ ವಿಧಾನ</span></h3>
+
+<p class="en">
+Wash the rice. Heat oil and add chopped vegetables.
+Add mild spices, rice and water. Cook until the rice and vegetables become soft.
+</p>
+
+<p class="kn">
+ಅಕ್ಕಿಯನ್ನು ತೊಳೆಯಿರಿ. ಪಾತ್ರೆಯಲ್ಲಿ ಎಣ್ಣೆ ಬಿಸಿ ಮಾಡಿ ತರಕಾರಿಗಳನ್ನು ಸೇರಿಸಿ.
+ಸ್ವಲ್ಪ ಮಸಾಲೆ, ಅಕ್ಕಿ ಮತ್ತು ನೀರನ್ನು ಸೇರಿಸಿ.
+ಅಕ್ಕಿ ಮತ್ತು ತರಕಾರಿಗಳು ಮೃದುವಾಗುವವರೆಗೆ ಬೇಯಿಸಿ.
+</p>
+
+<div class="nutrition-box">
+
+<h3><span class="en">Nutrition Information</span><span class="kn">ಪೌಷ್ಟಿಕಾಂಶ ಮಾಹಿತಿ</span></h3>
+
+<p><b><span class="en">Per Serving</span><span class="kn">ಒಂದು ಸೇವನೆಗೆ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr><td>113 kcal</td><td>2.5 g</td><td>22.5 g</td><td>1.5 g</td></tr>
+</table>
+
+<p><b><span class="en">Total Recipe</span><span class="kn">ಒಟ್ಟು ಅಡುಗೆ ಪ್ರಮಾಣ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr>
+<td class="total-value" data-value="452" data-unit="kcal">452 kcal</td>
+<td class="total-value" data-value="10" data-unit="g">10 g</td>
+<td class="total-value" data-value="90" data-unit="g">90 g</td>
+<td class="total-value" data-value="6" data-unit="g">6 g</td>
+</tr>
+</table>
+
+<p class="nutrition-note"></p>
+
+</div>
+</div>
+
+<!-- FRIDAY - SWEET PONGAL -->
+
+<div class="recipe-card" id="sweetpongal">
+
+<h2>
+    <span class="en">Sweet Pongal</span>
+    <span class="kn">ಸಿಹಿ ಪೊಂಗಲ್</span>
+</h2>
+
+<img src="images/sweetpongal.jpg" alt="Sweet Pongal">
+
+<h3>
+    <span class="en">Ingredients</span>
+    <span class="kn">ಬೇಕಾಗುವ ಪದಾರ್ಥಗಳು</span>
+</h3>
+
+<ul>
+<li data-en="Rice – 100 g" data-kn="ಅಕ್ಕಿ – 100 g">Rice – 100 g</li>
+<li data-en="Moong dal – 40 g" data-kn="ಹೆಸರುಬೇಳೆ – 40 g">Moong dal – 40 g</li>
+<li data-en="Jaggery – 100 g" data-kn="ಬೆಲ್ಲ – 100 g">Jaggery – 100 g</li>
+<li data-en="Milk – 100 ml" data-kn="ಹಾಲು – 100 ml">Milk – 100 ml</li>
+<li data-en="Ghee – 10 ml" data-kn="ತುಪ್ಪ – 10 ml">Ghee – 10 ml</li>
+<li data-en="Cardamom powder – a little" data-kn="ಸ್ವಲ್ಪ ಏಲಕ್ಕಿ ಪುಡಿ">Cardamom powder – a little</li>
+<li data-en="Cashews – 10 g" data-kn="ಗೋಡಂಬಿ – 10 g">Cashews – 10 g</li>
+<li data-en="Raisins – 10 g" data-kn="ಒಣದ್ರಾಕ್ಷಿ – 10 g">Raisins – 10 g</li>
+<li data-en="Water – as required" data-kn="ಅಗತ್ಯವಿರುವಷ್ಟು ನೀರು">Water – as required</li>
+</ul>
+
+<h3>
+    <span class="en">Preparation</span>
+    <span class="kn">ತಯಾರಿಸುವ ವಿಧಾನ</span>
+</h3>
+
+<p class="en">
+Wash the rice and moong dal. Cook them together with sufficient water
+until soft. Add milk and mix well. Add jaggery and stir until it dissolves.
+Add cardamom powder. Add ghee, cashews and raisins.
+Mix well and serve warm.
+</p>
+
+<p class="kn">
+ಅಕ್ಕಿ ಮತ್ತು ಹೆಸರುಬೇಳೆಯನ್ನು ತೊಳೆದು ಸಾಕಷ್ಟು ನೀರಿನೊಂದಿಗೆ
+ಮೃದುವಾಗುವವರೆಗೆ ಬೇಯಿಸಿ. ಹಾಲು ಸೇರಿಸಿ ಚೆನ್ನಾಗಿ ಮಿಶ್ರಣ ಮಾಡಿ.
+ಬೆಲ್ಲವನ್ನು ಸೇರಿಸಿ ಕರಗುವವರೆಗೆ ಕಲಸಿ.
+ಏಲಕ್ಕಿ ಪುಡಿ ಸೇರಿಸಿ. ತುಪ್ಪ, ಗೋಡಂಬಿ ಮತ್ತು ಒಣದ್ರಾಕ್ಷಿ ಸೇರಿಸಿ.
+ಚೆನ್ನಾಗಿ ಮಿಶ್ರಣ ಮಾಡಿ ಬೆಚ್ಚಗೆ ಬಡಿಸಿ.
+</p>
+
+<div class="nutrition-box">
+
+<h3>
+    <span class="en">Nutrition Information</span>
+    <span class="kn">ಪೌಷ್ಟಿಕಾಂಶ ಮಾಹಿತಿ</span>
+</h3>
+
+<p>
+    <b>
+        <span class="en">Per Serving</span>
+        <span class="kn">ಒಂದು ಸೇವನೆಗೆ</span>
+    </b>
+</p>
+
+<table>
+<tr>
+    <th>Calories</th>
+    <th>Protein</th>
+    <th>Carbs</th>
+    <th>Fat</th>
+</tr>
+<tr>
+    <td>220 kcal</td>
+    <td>4.5 g</td>
+    <td>38 g</td>
+    <td>5 g</td>
+</tr>
+</table>
+
+<p>
+    <b>
+        <span class="en">Total Recipe</span>
+        <span class="kn">ಒಟ್ಟು ಅಡುಗೆ ಪ್ರಮಾಣ</span>
+    </b>
+</p>
+
+<table>
+<tr>
+    <th>Calories</th>
+    <th>Protein</th>
+    <th>Carbs</th>
+    <th>Fat</th>
+</tr>
+<tr>
+    <td class="total-value" data-value="880" data-unit="kcal">880 kcal</td>
+    <td class="total-value" data-value="18" data-unit="g">18 g</td>
+    <td class="total-value" data-value="152" data-unit="g">152 g</td>
+    <td class="total-value" data-value="20" data-unit="g">20 g</td>
+</tr>
+</table>
+
+<p class="nutrition-note"></p>
+
+</div>
+</div>
+
+<!-- SATURDAY -->
+
+<div class="recipe-card">
+
+<h2><span class="en">Vegetable Upma</span><span class="kn">ತರಕಾರಿ ಉಪ್ಪಿಟ್ಟು</span></h2>
+
+<img src="images/upma.jpg.jpeg" alt="Vegetable Upma">
+
+<h3><span class="en">Ingredients</span><span class="kn">ಬೇಕಾಗುವ ಪದಾರ್ಥಗಳು</span></h3>
+
+<ul>
+<li data-en="Rava – 100 g" data-kn="ರವೆ – 100 g">Rava – 100 g</li>
+<li data-en="Carrot – 30 g" data-kn="ಕ್ಯಾರೆಟ್ – 30 g">Carrot – 30 g</li>
+<li data-en="Beans – 20 g" data-kn="ಬೀನ್ಸ್ – 20 g">Beans – 20 g</li>
+<li data-en="Peas – 20 g" data-kn="ಬಟಾಣಿ – 20 g">Peas – 20 g</li>
+<li data-en="Onion – 20 g" data-kn="ಈರುಳ್ಳಿ – 20 g">Onion – 20 g</li>
+<li data-en="Mustard seeds – a little" data-kn="ಸ್ವಲ್ಪ ಸಾಸಿವೆ">Mustard seeds – a little</li>
+<li data-en="Curry leaves – a little" data-kn="ಸ್ವಲ್ಪ ಕರಿಬೇವು">Curry leaves – a little</li>
+<li data-en="Oil – 5 ml" data-kn="ಎಣ್ಣೆ – 5 ml">Oil – 5 ml</li>
+<li data-en="Water – as required" data-kn="ಅಗತ್ಯವಿರುವಷ್ಟು ನೀರು">Water – as required</li>
+</ul>
+
+<h3><span class="en">Preparation</span><span class="kn">ತಯಾರಿಸುವ ವಿಧಾನ</span></h3>
+
+<p class="en">
+Dry roast the rava in a pan. Heat oil and add mustard seeds,
+curry leaves and chopped onion. Add vegetables and cook well.
+Add water and slowly add the roasted rava while stirring.
+Cook until soft and serve warm.
+</p>
+
+<p class="kn">
+ಪಾತ್ರೆಯಲ್ಲಿ ರವೆಯನ್ನು ಹುರಿದುಕೊಳ್ಳಿ.
+ಎಣ್ಣೆ ಬಿಸಿ ಮಾಡಿ ಸಾಸಿವೆ, ಕರಿಬೇವು ಮತ್ತು ಕತ್ತರಿಸಿದ ಈರುಳ್ಳಿ ಸೇರಿಸಿ.
+ತರಕಾರಿಗಳನ್ನು ಸೇರಿಸಿ ಬೇಯಿಸಿ.
+ನೀರು ಸೇರಿಸಿ ಹುರಿದ ರವೆಯನ್ನು ನಿಧಾನವಾಗಿ ಹಾಕಿ ಮಿಶ್ರಣ ಮಾಡಿ.
+ಮೃದುವಾಗುವವರೆಗೆ ಬೇಯಿಸಿ ಬಡಿಸಿ.
+</p>
+
+<div class="nutrition-box">
+
+<h3><span class="en">Nutrition Information</span><span class="kn">ಪೌಷ್ಟಿಕಾಂಶ ಮಾಹಿತಿ</span></h3>
+
+<p><b><span class="en">Per Serving</span><span class="kn">ಒಂದು ಸೇವನೆಗೆ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr><td>115 kcal</td><td>3 g</td><td>21 g</td><td>2 g</td></tr>
+</table>
+
+<p><b><span class="en">Total Recipe</span><span class="kn">ಒಟ್ಟು ಅಡುಗೆ ಪ್ರಮಾಣ</span></b></p>
+
+<table>
+<tr><th>Calories</th><th>Protein</th><th>Carbs</th><th>Fat</th></tr>
+<tr>
+<td class="total-value" data-value="460" data-unit="kcal">460 kcal</td>
+<td class="total-value" data-value="12" data-unit="g">12 g</td>
+<td class="total-value" data-value="84" data-unit="g">84 g</td>
+<td class="total-value" data-value="8" data-unit="g">8 g</td>
+</tr>
+</table>
+
+<p class="nutrition-note"></p>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        <span class="en">
+            Diet and Nutrition Awareness Tool for Anganwadi Children
+        </span>
+
+        <span class="kn" hidden>
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+        </span>
+    </h3>
+
+    <p class="en">
+        Healthy Food – Healthy Life 💚
+    </p>
+
+    <p class="kn" hidden>
+        ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚
+    </p>
+
+    <p>
+        © 2026
+    </p>
+
+</footer>
+
+<script>
+
+// LANGUAGE CHANGE
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.body.classList.toggle("kn", language === "kn");
+
+    document.querySelectorAll(".en").forEach(function(element) {
+        element.hidden = language !== "en";
+    });
+
+    document.querySelectorAll(".kn").forEach(function(element) {
+        element.hidden = language !== "kn";
+    });
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+    calculateMembers();
+
+}
+
+
+// MEMBER CALCULATOR
+
+const baseMembers = 4;
+
+const memberInput = document.getElementById("memberCount");
+const memberMessage = document.getElementById("memberMessage");
+
+
+// SAVE ORIGINAL INGREDIENT QUANTITIES
+
+document.querySelectorAll(".recipe-card li").forEach(item => {
+
+    item.dataset.baseEn = item.dataset.en;
+    item.dataset.baseKn = item.dataset.kn;
+
+});
+
+
+function formatNumber(number) {
+
+    return Number(number.toFixed(2)).toString();
+
+}
+
+
+function calculateMembers() {
+
+    const members = Number(memberInput.value);
+
+    if (!Number.isInteger(members) || members < 1) {
+
+        memberMessage.textContent =
+            document.body.classList.contains("kn")
+            ? "ದಯವಿಟ್ಟು ಶೂನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಪೂರ್ಣ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ."
+            : "Please enter a whole number greater than zero.";
+
+        return;
+    }
+
+    const multiplier = members / baseMembers;
+
+    const isKannada = document.body.classList.contains("kn");
+
+
+    // UPDATE INGREDIENT QUANTITIES
+
+    document.querySelectorAll(".recipe-card li").forEach(item => {
+
+        const original = isKannada
+            ? item.dataset.baseKn
+            : item.dataset.baseEn;
+
+        const updated = original.replace(
+            /(\d+(?:\.\d+)?)\s*(g|ml)/i,
+            function(match, quantity, unit) {
+
+                return formatNumber(
+                    Number(quantity) * multiplier
+                ) + " " + unit;
+
+            }
+        );
+
+        item.textContent = updated;
+
+    });
+
+
+    // UPDATE TOTAL NUTRITION VALUES
+
+    document.querySelectorAll(".recipe-card").forEach(card => {
+
+        card.querySelectorAll(".total-value").forEach(cell => {
+
+            const original = Number(cell.dataset.value);
+
+            const unit = cell.dataset.unit;
+
+            cell.textContent =
+                formatNumber(original * multiplier) + " " + unit;
+
+        });
+
+
+        const note = card.querySelector(".nutrition-note");
+
+        if (isKannada) {
+
+            note.textContent =
+                members + " ಸದಸ್ಯರಿಗೆ ಬೇಕಾಗುವ ಪೌಷ್ಟಿಕಾಂಶದ ಅಂದಾಜು ಪ್ರಮಾಣ.";
+
+        } else {
+
+            note.textContent =
+                "Approximate values for " + members + " members.";
+
+        }
+
+    });
+
+
+    // UPDATE MEMBER MESSAGE
+
+    memberMessage.textContent = isKannada
+        ? members + " ಸದಸ್ಯರಿಗೆ ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶವನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ."
+        : "Ingredient quantities and nutrition updated for " + members + " members.";
+
+}
+
+
+// LOAD SAVED LANGUAGE
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+
+// UPDATE WHEN MEMBER COUNT CHANGES
+
+memberInput.addEventListener("input", calculateMembers);
+
+</script>
+
+</body>
+</html>

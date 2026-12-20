@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Healthy Food Tips | ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* HEALTHY TIPS DESIGN */
+
+.tips-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.tips-container h1 {
+    color: #287a45;
+}
+
+.tips-intro {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tip-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    text-align: left;
+}
+
+.tip-card h2 {
+    color: #287a45;
+    font-size: 21px;
+}
+
+.tip-card p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.kannada-text {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    color: #555;
+    font-size: 17px !important;
+    line-height: 2 !important;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    background: white;
+}
+
+.language-box span {
+    font-size: 16px;
+    font-weight: bold;
+    color: #287a45;
+}
+
+.language-box button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: #287a45;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.language-box button.active {
+    background: #287a45;
+    color: white;
+}
+
+/* SHOW ONLY SELECTED LANGUAGE */
+
+body:not(.kn) .kn {
+    display: none !important;
+}
+
+body.kn .en {
+    display: none !important;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+    line-height: 2;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 650px) {
+
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .language-box {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .language-box button {
+        padding: 8px 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE SELECTOR -->
+
+<div class="language-box">
+
+    <span id="languageTitle">🌐 Language:</span>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>
+        <span class="en">Healthy Food Tips</span>
+        <span class="kn">ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</span>
+    </h1>
+
+    <p>
+        <span class="en">Healthy Habits for a Healthy Life</span>
+        <span class="kn">ಆರೋಗ್ಯಕರ ಜೀವನಕ್ಕಾಗಿ ಉತ್ತಮ ಅಭ್ಯಾಸಗಳು</span>
+    </p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="home.html">
+        <span class="en">Home</span>
+        <span class="kn">ಮುಖಪುಟ</span>
+    </a>
+
+    <a href="foodgroups.html">
+        <span class="en">Food Groups</span>
+        <span class="kn">ಆಹಾರ ಗುಂಪುಗಳು</span>
+    </a>
+
+    <a href="nutrition.html">
+        <span class="en">Nutrition</span>
+        <span class="kn">ಪೌಷ್ಟಿಕಾಂಶ</span>
+    </a>
+
+    <a href="recipes.html">
+        <span class="en">Recipes</span>
+        <span class="kn">ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+    </a>
+
+    <a href="weeklymenu.html">
+        <span class="en">Weekly Menu</span>
+        <span class="kn">ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+    </a>
+
+    <a href="calculator.html">
+        <span class="en">Quantity Calculator</span>
+        <span class="kn">ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </a>
+
+    <a href="healthytips.html">
+        <span class="en">Healthy Tips</span>
+        <span class="kn">ಆರೋಗ್ಯಕರ ಸಲಹೆಗಳು</span>
+    </a>
+
+    <a href="childgrowth.html">
+        <span class="en">Child Growth</span>
+        <span class="kn">ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</span>
+    </a>
+
+    <a href="about.html">
+        <span class="en">About Us</span>
+        <span class="kn">ನಮ್ಮ ಬಗ್ಗೆ</span>
+    </a>
+
+</nav>
+
+<!-- HEALTHY FOOD TIPS -->
+
+<div class="tips-container">
+
+    <h1>
+        <span class="en">Healthy Food Tips</span>
+        <span class="kn">ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</span>
+    </h1>
+
+    <p class="tips-intro en">
+        Follow these simple tips for a healthy and happy life.
+    </p>
+
+    <p class="tips-intro kn kannada-text">
+        ಆರೋಗ್ಯಕರ ಮತ್ತು ಸಂತೋಷದ ಜೀವನಕ್ಕಾಗಿ ಈ ಸರಳ ಸಲಹೆಗಳನ್ನು ಪಾಲಿಸಿ.
+    </p>
+
+    <div class="tips-grid">
+
+        <!-- TIP 1 -->
+
+        <div class="tip-card">
+
+            <h2 class="en">1. Drink Clean Water</h2>
+            <h2 class="kn">1. ಶುದ್ಧ ನೀರನ್ನು ಕುಡಿಯಿರಿ</h2>
+
+            <p class="en">
+                Drink safe and clean water every day to stay healthy.
+            </p>
+
+            <p class="kn kannada-text">
+                ಆರೋಗ್ಯವಾಗಿರಲು ಪ್ರತಿದಿನ ಸುರಕ್ಷಿತ ಮತ್ತು ಶುದ್ಧ ನೀರನ್ನು ಕುಡಿಯಿರಿ.
+            </p>
+
+        </div>
+
+        <!-- TIP 2 -->
+
+        <div class="tip-card">
+
+            <h2 class="en">2. Eat Fruits and Vegetables</h2>
+            <h2 class="kn">2. ಹಣ್ಣು ಮತ್ತು ತರಕಾರಿಗಳನ್ನು ಸೇವಿಸಿ</h2>
+
+            <p class="en">
+                Eat different fruits and vegetables regularly.
+            </p>
+
+            <p class="kn kannada-text">
+                ವಿವಿಧ ರೀತಿಯ ಹಣ್ಣುಗಳು ಮತ್ತು ತರಕಾರಿಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಸೇವಿಸಿ.
+            </p>
+
+        </div>
+
+        <!-- TIP 3 -->
+
+        <div class="tip-card">
+
+            <h2 class="en">3. Eat a Balanced Meal</h2>
+            <h2 class="kn">3. ಸಮತೋಲಿತ ಆಹಾರ ಸೇವಿಸಿ</h2>
+
+            <p class="en">
+                Include cereals, pulses, vegetables and other nutritious foods in meals.
+            </p>
+
+            <p class="kn kannada-text">
+                ಊಟದಲ್ಲಿ ಧಾನ್ಯಗಳು, ಬೇಳೆಕಾಳುಗಳು, ತರಕಾರಿಗಳು ಮತ್ತು ಇತರ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳನ್ನು ಸೇರಿಸಿ.
+            </p>
+
+        </div>
+
+        <!-- TIP 4 -->
+
+        <div class="tip-card">
+
+            <h2 class="en">4. Wash Hands Before Eating</h2>
+            <h2 class="kn">4. ಊಟಕ್ಕೂ ಮೊದಲು ಕೈ ತೊಳೆಯಿರಿ</h2>
+
+            <p class="en">
+                Wash your hands with soap and clean water before eating.
+            </p>
+
+            <p class="kn kannada-text">
+                ಊಟ ಮಾಡುವ ಮೊದಲು ಸಾಬೂನು ಮತ್ತು ಶುದ್ಧ ನೀರಿನಿಂದ ಕೈಗಳನ್ನು ತೊಳೆಯಿರಿ.
+            </p>
+
+        </div>
+
+        <!-- TIP 5 -->
+
+        <div class="tip-card">
+
+            <h2 class="en">5. Eat Breakfast Daily</h2>
+            <h2 class="kn">5. ಪ್ರತಿದಿನ ಬೆಳಗಿನ ಉಪಾಹಾರ ಸೇವಿಸಿ</h2>
+
+            <p class="en">
+                Eat a healthy morning meal every day.
+            </p>
+
+            <p class="kn kannada-text">
+                ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಆರೋಗ್ಯಕರ ಉಪಾಹಾರವನ್ನು ಸೇವಿಸಿ.
+            </p>
+
+        </div>
+
+        <!-- TIP 6 -->
+
+        <div class="tip-card">
+
+            <h2 class="en">6. Avoid Too Much Junk Food</h2>
+            <h2 class="kn">6. ಹೆಚ್ಚು ಜಂಕ್ ಫುಡ್ ಸೇವಿಸುವುದನ್ನು ತಪ್ಪಿಸಿ</h2>
+
+            <p class="en">
+                Choose fresh and nutritious foods instead of too many packaged snacks.
+            </p>
+
+            <p class="kn kannada-text">
+                ಹೆಚ್ಚು ಪ್ಯಾಕೆಟ್ ತಿಂಡಿಗಳನ್ನು ತಿನ್ನುವ ಬದಲು ತಾಜಾ ಮತ್ತು ಪೌಷ್ಟಿಕ ಆಹಾರಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        <span class="en">
+            Diet and Nutrition Awareness Tool for Anganwadi Children
+        </span>
+
+        <span class="kn">
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+        </span>
+    </h3>
+
+    <p>
+        <span class="en">
+            Healthy Food – Healthy Life 💚
+        </span>
+
+        <span class="kn">
+            ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚
+        </span>
+    </p>
+
+    <p>© 2026</p>
+
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.body.classList.toggle("kn", language === "kn");
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

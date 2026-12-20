@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Home | Diet and Nutrition Awareness Tool </title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+[hidden] {
+    display: none !important;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 30px;
+    background: #edf4e9;
+}
+
+.language-box span {
+    font-weight: 600;
+    color: #285c40;
+}
+
+.language-box button {
+    padding: 8px 15px;
+    cursor: pointer;
+    border: 1px solid #6d9874;
+    border-radius: 20px;
+    background: white;
+    color: #285c40;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.language-box button:hover,
+.language-box button.active {
+    background: #285c40;
+    color: white;
+}
+
+/* WELCOME SECTION */
+
+.home-welcome {
+    position: relative;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 65px 35px;
+    border-radius: 28px;
+    text-align: center;
+    background: linear-gradient(130deg, #e4f1df, #f8f4df, #e5f0e4);
+    border: 1px solid #dce9d7;
+    overflow: hidden;
+}
+
+.home-welcome h2 {
+    color: #285c40;
+    font-size: 34px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.home-welcome p {
+    max-width: 780px;
+    margin: auto;
+    color: #536758;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.welcome-icons {
+    font-size: 36px;
+    margin-bottom: 18px;
+    letter-spacing: 12px;
+}
+
+.welcome-label {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 22px;
+    background: #ffffff;
+    border-radius: 25px;
+    color: #376c49;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(40, 92, 64, 0.08);
+}
+
+/* SECTION HEADING */
+
+.home-heading {
+    text-align: center;
+    margin: 55px 15px 10px;
+}
+
+.home-heading h2 {
+    color: #285c40;
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.home-heading p {
+    color: #68776b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* HOME CARDS */
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 35px auto 55px;
+    padding: 0 22px;
+}
+
+.home-card {
+    display: block;
+    background: linear-gradient(145deg, #ffffff, #f4f8f0);
+    padding: 30px 20px;
+    border-radius: 22px;
+    border: 1px solid #e0eadc;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(30,70,43,0.07);
+    transition: 0.3s;
+}
+
+.home-card:hover {
+    transform: translateY(-8px);
+    border-color: #85ad87;
+    box-shadow: 0 12px 25px rgba(30,70,43,0.13);
+}
+
+.home-card .feature-icon {
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    background: #e8f2e4;
+    border-radius: 50%;
+    font-size: 38px;
+    transition: 0.3s;
+}
+
+.home-card:hover .feature-icon {
+    background: #d6e9d1;
+    transform: scale(1.08);
+}
+
+.home-card h3 {
+    color: #285c40;
+    font-size: 18px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.home-card p {
+    color: #68776b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* BOTTOM MESSAGE */
+
+.home-message {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 42px 25px;
+    text-align: center;
+    background: linear-gradient(120deg,#e7f0e3,#f9f2dc);
+    border-radius: 25px;
+    border: 1px solid #e0ead9;
+}
+
+.home-message h2 {
+    color: #285c40;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.home-message p {
+    color: #536758;
+    line-height: 2;
+    font-size: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #19442e;
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+    margin-top: 60px;
+}
+
+footer h3 {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #d5e2d8;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:950px) {
+
+    .home-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-welcome {
+        margin: 25px 18px;
+    }
+
+}
+
+@media(max-width:550px) {
+
+    .home-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+
+    .home-message {
+        margin: 25px 15px;
+    }
+
+    .home-welcome {
+        padding: 45px 18px;
+    }
+
+    .home-welcome h2 {
+        font-size: 25px;
+    }
+
+    .home-welcome p {
+        font-size: 14px;
+    }
+
+    .home-heading h2 {
+        font-size: 23px;
+    }
+
+    .language-box {
+        padding: 10px 12px;
+        flex-wrap: wrap;
+    }
+
+    footer h3 {
+        font-size: 18px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE SELECTOR -->
+
+<div class="language-box">
+
+    <span id="languageTitle">🌐 Language:</span>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<!-- HEADER -->
+
+<header class="nutrition-header">
+
+    <h1>
+        <span class="en">🌿 Diet and Nutrition Awareness Tool For Anganwadi Children </span>
+        <span class="kn" hidden>🌿 ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ</span>
+    </h1>
+
+    <p class="en">Healthy Food, Healthy Childhood</p>
+    <p class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ, ಆರೋಗ್ಯಕರ ಬಾಲ್ಯ</p>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="home.html" class="current-page">
+        <span class="en">Home</span>
+        <span class="kn" hidden>ಮುಖಪುಟ</span>
+    </a>
+
+    <a href="about.html">
+        <span class="en">About Us</span>
+        <span class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</span>
+    </a>
+
+    <a href="nutrition.html">
+        <span class="en">Nutrition</span>
+        <span class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ</span>
+    </a>
+
+    <a href="foodgroups.html">
+        <span class="en">Food Groups</span>
+        <span class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</span>
+    </a>
+
+    <a href="healthytips.html">
+        <span class="en">Health Tips</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯ ಸಲಹೆಗಳು</span>
+    </a>
+
+</nav>
+
+<main>
+
+<!-- WELCOME SECTION -->
+
+<section class="home-welcome">
+
+    <div class="welcome-icons">
+        🌿 🥦 🍎
+    </div>
+
+    <h2>
+        <span class="en">Welcome to a World of Healthy Nutrition!</span>
+        <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಪೌಷ್ಟಿಕಾಂಶದ ಜಗತ್ತಿಗೆ ಸ್ವಾಗತ!</span>
+    </h2>
+
+    <p class="en">
+        Discover the importance of healthy food, balanced meals and good
+        nutrition for growing children. Explore simple guides, nutritious
+        recipes and useful information for a healthier childhood.
+    </p>
+
+    <p class="kn" hidden>
+        ಬೆಳೆಯುತ್ತಿರುವ ಮಕ್ಕಳಿಗೆ ಆರೋಗ್ಯಕರ ಆಹಾರ, ಸಮತೋಲಿತ ಊಟ ಮತ್ತು
+        ಉತ್ತಮ ಪೌಷ್ಟಿಕಾಂಶದ ಮಹತ್ವವನ್ನು ತಿಳಿಯಿರಿ. ಆರೋಗ್ಯಕರ ಬಾಲ್ಯಕ್ಕಾಗಿ
+        ಸರಳ ಮಾರ್ಗದರ್ಶಿಗಳು ಮತ್ತು ಪೌಷ್ಟಿಕ ಆಹಾರಗಳ ಮಾಹಿತಿಯನ್ನು ಅನ್ವೇಷಿಸಿ.
+    </p>
+
+    <div class="welcome-label">
+        <span class="en">🌱 Learn • Eat Healthy • Grow Healthy</span>
+        <span class="kn" hidden>🌱 ತಿಳಿಯಿರಿ • ಆರೋಗ್ಯಕರವಾಗಿ ತಿನ್ನಿರಿ • ಆರೋಗ್ಯವಾಗಿ ಬೆಳೆಯಿರಿ</span>
+    </div>
+
+</section>
+
+<!-- FEATURE HEADING -->
+
+<section class="home-heading">
+
+    <h2>
+        <span class="en">🌼 Explore Our Nutrition Resources</span>
+        <span class="kn" hidden>🌼 ನಮ್ಮ ಪೌಷ್ಟಿಕಾಂಶ ಮಾಹಿತಿಯನ್ನು ಅನ್ವೇಷಿಸಿ</span>
+    </h2>
+
+    <p class="en">
+        Choose a section below to learn more about healthy food and child care.
+    </p>
+
+    <p class="kn" hidden>
+        ಆರೋಗ್ಯಕರ ಆಹಾರ ಮತ್ತು ಮಕ್ಕಳ ಆರೈಕೆಯ ಬಗ್ಗೆ ತಿಳಿಯಲು ಕೆಳಗಿನ ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+    </p>
+
+</section>
+
+<!-- HOME FEATURE CARDS -->
+
+<section class="home-grid">
+
+    <a href="foodgroups.html" class="home-card">
+        <div class="feature-icon">🥦</div>
+        <h3>
+            <span class="en">Food Groups</span>
+            <span class="kn" hidden>ಆಹಾರ ಗುಂಪುಗಳು</span>
+        </h3>
+        <p>
+            <span class="en">Learn about different food groups and their benefits.</span>
+            <span class="kn" hidden>ವಿವಿಧ ಆಹಾರ ಗುಂಪುಗಳು ಮತ್ತು ಅವುಗಳ ಪ್ರಯೋಜನಗಳನ್ನು ತಿಳಿಯಿರಿ.</span>
+        </p>
+    </a>
+
+    <a href="nutrition.html" class="home-card">
+        <div class="feature-icon">🍎</div>
+        <h3>
+            <span class="en">Nutrition Guide</span>
+            <span class="kn" hidden>ಪೌಷ್ಟಿಕಾಂಶ ಮಾರ್ಗದರ್ಶಿ</span>
+        </h3>
+        <p>
+            <span class="en">Understand nutrients and their importance for children.</span>
+            <span class="kn" hidden>ಮಕ್ಕಳಿಗೆ ಪೋಷಕಾಂಶಗಳ ಮಹತ್ವವನ್ನು ತಿಳಿಯಿರಿ.</span>
+        </p>
+    </a>
+
+    <a href="recipes.html" class="home-card">
+        <div class="feature-icon">🥣</div>
+        <h3>
+            <span class="en">Healthy Recipes</span>
+            <span class="kn" hidden>ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+        </h3>
+        <p>
+            <span class="en">Explore simple and nutritious food recipes.</span>
+            <span class="kn" hidden>ಸರಳ ಮತ್ತು ಪೌಷ್ಟಿಕ ಆಹಾರಗಳ ಅಡುಗೆ ವಿಧಾನಗಳನ್ನು ತಿಳಿಯಿರಿ.</span>
+        </p>
+    </a>
+
+    <a href="weeklymenu.html" class="home-card">
+        <div class="feature-icon">📅</div>
+        <h3>
+            <span class="en">Weekly Food Menu</span>
+            <span class="kn" hidden>ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+        </h3>
+        <p>
+            <span class="en">View a weekly menu of nutritious meals for children.</span>
+            <span class="kn" hidden>ಮಕ್ಕಳಿಗಾಗಿ ವಾರದ ಪೌಷ್ಟಿಕ ಆಹಾರ ಪಟ್ಟಿಯನ್ನು ನೋಡಿ.</span>
+        </p>
+    </a>
+
+    <a href="calculator.html" class="home-card">
+        <div class="feature-icon">🧮</div>
+        <h3>
+            <span class="en">Food Quantity Calculator</span>
+            <span class="kn" hidden>ಆಹಾರದ ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+        </h3>
+        <p>
+            <span class="en">Calculate ingredient quantities according to servings.</span>
+            <span class="kn" hidden>ಊಟದ ಸಂಖ್ಯೆಗೆ ಅನುಗುಣವಾಗಿ ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣವನ್ನು ಲೆಕ್ಕ ಹಾಕಿ.</span>
+        </p>
+    </a>
+
+    <a href="childgrowth.html" class="home-card">
+        <div class="feature-icon">🌱</div>
+        <h3>
+            <span class="en">Child Growth Awareness</span>
+            <span class="kn" hidden>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆಯ ಅರಿವು</span>
+        </h3>
+        <p>
+            <span class="en">Learn about healthy growth and child development.</span>
+            <span class="kn" hidden>ಮಕ್ಕಳ ಆರೋಗ್ಯಕರ ಬೆಳವಣಿಗೆ ಮತ್ತು ಅಭಿವೃದ್ಧಿಯ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ.</span>
+        </p>
+    </a>
+
+    <a href="healthytips.html" class="home-card">
+        <div class="feature-icon">❤️</div>
+        <h3>
+            <span class="en">Child Health Tips</span>
+            <span class="kn" hidden>ಮಕ್ಕಳ ಆರೋಗ್ಯ ಸಲಹೆಗಳು</span>
+        </h3>
+        <p>
+            <span class="en">Discover useful tips for children's health and hygiene.</span>
+            <span class="kn" hidden>ಮಕ್ಕಳ ಆರೋಗ್ಯ ಮತ್ತು ಸ್ವಚ್ಛತೆಗಾಗಿ ಉಪಯುಕ್ತ ಸಲಹೆಗಳನ್ನು ತಿಳಿಯಿರಿ.</span>
+        </p>
+    </a>
+
+    <a href="vitamins.html" class="home-card">
+        <div class="feature-icon">🥕</div>
+        <h3>
+            <span class="en">Vitamins and Minerals Guide</span>
+            <span class="kn" hidden>ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಾಂಶಗಳ ಮಾರ್ಗದರ್ಶಿ</span>
+        </h3>
+        <p>
+            <span class="en">Learn about important vitamins, minerals, their food sources and benefits.</span>
+            <span class="kn" hidden>ಪ್ರಮುಖ ಜೀವಸತ್ವಗಳು, ಖನಿಜಾಂಶಗಳು, ಅವುಗಳ ಆಹಾರದ ಮೂಲಗಳು ಮತ್ತು ಪ್ರಯೋಜನಗಳ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ.</span>
+        </p>
+    </a>
+
+    <a href="about.html" class="home-card">
+        <div class="feature-icon">👩‍👩‍👧</div>
+        <h3>
+            <span class="en">About Us</span>
+            <span class="kn" hidden>ನಮ್ಮ ಬಗ್ಗೆ</span>
+        </h3>
+        <p>
+            <span class="en">Learn about the Anganwadi nutrition awareness initiative.</span>
+            <span class="kn" hidden>ಅಂಗನವಾಡಿ ಪೌಷ್ಟಿಕಾಂಶ ಅರಿವು ಉಪಕ್ರಮದ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ.</span>
+        </p>
+    </a>
+
+</section>
+
+<!-- BOTTOM MESSAGE -->
+
+<section class="home-message">
+
+    <h2>
+        <span class="en">💚 Healthy Food, Healthy Childhood</span>
+        <span class="kn" hidden>💚 ಆರೋಗ್ಯಕರ ಆಹಾರ, ಆರೋಗ್ಯಕರ ಬಾಲ್ಯ</span>
+    </h2>
+
+    <p class="en">
+        Good nutrition helps children grow, learn and stay healthy.
+        Choose a variety of nutritious foods every day.
+    </p>
+
+    <p class="kn" hidden>
+        ಉತ್ತಮ ಪೌಷ್ಟಿಕಾಂಶವು ಮಕ್ಕಳು ಬೆಳೆಯಲು, ಕಲಿಯಲು ಮತ್ತು ಆರೋಗ್ಯವಾಗಿರಲು
+        ಸಹಾಯ ಮಾಡುತ್ತದೆ. ಪ್ರತಿದಿನ ವಿವಿಧ ಪೌಷ್ಟಿಕ ಆಹಾರಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.
+    </p>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>
+        <span class="en">
+            Diet and Nutrition Awareness Tool for Anganwadi Children
+        </span>
+
+        <span class="kn" hidden>
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಜಾಗೃತಿ ಸಾಧನ
+        </span>
+    </h3>
+
+    <p class="en">Healthy Food – Healthy Life 💚</p>
+
+    <p class="kn" hidden>ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 💚</p>
+
+    <p>© 2026</p>
+
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll(".en").forEach(function(element) {
+        element.hidden = language !== "en";
+    });
+
+    document.querySelectorAll(".kn").forEach(function(element) {
+        element.hidden = language !== "kn";
+    });
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>

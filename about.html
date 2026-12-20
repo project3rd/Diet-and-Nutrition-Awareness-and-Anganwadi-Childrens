@@ -1,0 +1,569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | ನಮ್ಮ ಬಗ್ಗೆ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4faf3;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(120deg, #287a45, #55a765);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 0;
+}
+
+nav {
+    background: #216b3b;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 13px;
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background: #438e55;
+}
+
+.about-container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.about-box {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px #d5e3d5;
+    border-left: 5px solid #367b39;
+}
+
+.about-box h2 {
+    color: #287a45;
+    margin-top: 0;
+    font-size: 23px;
+}
+
+.about-box p,
+.about-box li {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.about-box ul {
+    padding-left: 25px;
+}
+
+.kannada {
+    color: #555;
+    font-size: 16px;
+    font-family: 'Noto Sans Kannada', 'Nirmala UI', sans-serif;
+    line-height: 2;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-box {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 25px;
+    background: #f5fff5;
+}
+
+.language-box h3 {
+    font-size: 14px;
+    color: #287a45;
+    margin: 0;
+}
+
+.language-box button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: #287a45;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.language-box button.active {
+    background: #287a45;
+    color: white;
+}
+
+/* LANGUAGE DISPLAY */
+
+body:not(.kn) .kn {
+    display: none !important;
+}
+
+body.kn .en {
+    display: none !important;
+}
+
+/* FOOTER */
+
+footer {
+    background: #216b3b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    line-height: 1.8;
+}
+
+footer p {
+    margin: 5px;
+}
+
+/* MOBILE VIEW */
+
+@media(max-width: 650px) {
+
+    .language-box {
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 7px;
+    }
+
+    .language-box button {
+        padding: 8px 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 4px;
+    }
+
+    nav a {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .about-container {
+        padding: 12px;
+    }
+
+    .about-box {
+        padding: 18px;
+    }
+
+    .about-box h2 {
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LANGUAGE SELECTOR -->
+
+<div class="language-box">
+
+    <h3 id="languageTitle">🌐 Language:</h3>
+
+    <button id="englishBtn" onclick="changeLanguage('en')">
+        English
+    </button>
+
+    <button id="kannadaBtn" onclick="changeLanguage('kn')">
+        ಕನ್ನಡ
+    </button>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <h1 class="en">About Us</h1>
+    <h1 class="kn kannada">ನಮ್ಮ ಬಗ್ಗೆ</h1>
+
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="home.html">
+        <span class="en">Home</span>
+        <span class="kn">ಮುಖಪುಟ</span>
+    </a>
+
+    <a href="foodgroups.html">
+        <span class="en">Food Groups</span>
+        <span class="kn">ಆಹಾರ ಗುಂಪುಗಳು</span>
+    </a>
+
+    <a href="nutrition.html">
+        <span class="en">Nutrition</span>
+        <span class="kn">ಪೌಷ್ಟಿಕಾಂಶ</span>
+    </a>
+
+    <a href="recipes.html">
+        <span class="en">Recipes</span>
+        <span class="kn">ಅಡುಗೆ ವಿಧಾನಗಳು</span>
+    </a>
+
+    <a href="weeklymenu.html">
+        <span class="en">Weekly Menu</span>
+        <span class="kn">ವಾರದ ಆಹಾರ ಪಟ್ಟಿ</span>
+    </a>
+
+    <a href="calculator.html">
+        <span class="en">Quantity Calculator</span>
+        <span class="kn">ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</span>
+    </a>
+
+    <a href="healthytips.html">
+        <span class="en">Healthy Food Tips</span>
+        <span class="kn">ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</span>
+    </a>
+
+    <a href="childgrowth.html">
+        <span class="en">Child Growth</span>
+        <span class="kn">ಮಕ್ಕಳ ಬೆಳವಣಿಗೆ</span>
+    </a>
+
+    <a href="about.html">
+        <span class="en">About Us</span>
+        <span class="kn">ನಮ್ಮ ಬಗ್ಗೆ</span>
+    </a>
+
+</nav>
+
+<!-- MAIN CONTENT -->
+
+<div class="about-container">
+
+    <!-- ABOUT THIS WEBSITE -->
+
+    <div class="about-box">
+
+        <h2 class="en">🌿 About This Website</h2>
+        <h2 class="kn kannada">🌿 ಈ ವೆಬ್‌ಸೈಟ್ ಬಗ್ಗೆ</h2>
+
+        <p class="en">
+            The Diet and Nutrition Awareness Tool for Anganwadi Children is a simple educational website that provides basic information about healthy food and nutrition.
+            It brings useful food information, healthy recipes, ingredient measurements and child nutrition awareness together in one place.
+        </p>
+
+        <p class="kn kannada">
+            ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಅರಿವು ಸಾಧನವು ಆರೋಗ್ಯಕರ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶದ ಬಗ್ಗೆ ಸರಳ ಮಾಹಿತಿಯನ್ನು ನೀಡುವ ಶೈಕ್ಷಣಿಕ ವೆಬ್‌ಸೈಟ್ ಆಗಿದೆ.
+            ಇದು ಆಹಾರದ ಮಾಹಿತಿ, ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು, ಪದಾರ್ಥಗಳ ಅಳತೆ ಮತ್ತು ಮಕ್ಕಳ ಪೌಷ್ಟಿಕಾಂಶದ ಅರಿವನ್ನು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ಒದಗಿಸುತ್ತದೆ.
+        </p>
+
+    </div>
+
+    <!-- OBJECTIVES -->
+
+    <div class="about-box">
+
+        <h2 class="en">🎯 Objectives</h2>
+        <h2 class="kn kannada">🎯 ಉದ್ದೇಶಗಳು</h2>
+
+        <ul class="en">
+            <li>To create awareness about healthy food habits.</li>
+            <li>To provide information about different food groups.</li>
+            <li>To explain the importance of essential nutrients.</li>
+            <li>To display healthy recipes and ingredient quantities.</li>
+            <li>To support awareness about children's nutrition and growth.</li>
+            <li>To make nutrition information easy to understand and access.</li>
+        </ul>
+
+        <ul class="kn kannada">
+            <li>ಆರೋಗ್ಯಕರ ಆಹಾರ ಪದ್ಧತಿಯ ಬಗ್ಗೆ ಅರಿವು ಮೂಡಿಸುವುದು.</li>
+            <li>ವಿವಿಧ ಆಹಾರ ಗುಂಪುಗಳ ಬಗ್ಗೆ ಮಾಹಿತಿ ನೀಡುವುದು.</li>
+            <li>ಅಗತ್ಯ ಪೌಷ್ಟಿಕಾಂಶಗಳ ಮಹತ್ವವನ್ನು ತಿಳಿಸುವುದು.</li>
+            <li>ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು ಮತ್ತು ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣವನ್ನು ತೋರಿಸುವುದು.</li>
+            <li>ಮಕ್ಕಳ ಪೌಷ್ಟಿಕಾಂಶ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ಬಗ್ಗೆ ಅರಿವು ಮೂಡಿಸುವುದು.</li>
+            <li>ಪೌಷ್ಟಿಕಾಂಶದ ಮಾಹಿತಿಯನ್ನು ಸುಲಭವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುವುದು.</li>
+        </ul>
+
+    </div>
+
+    <!-- MAIN FEATURES -->
+
+    <div class="about-box">
+
+        <h2 class="en">⭐ Main Features</h2>
+        <h2 class="kn kannada">⭐ ಮುಖ್ಯ ವೈಶಿಷ್ಟ್ಯಗಳು</h2>
+
+        <ul class="en">
+            <li>Food Groups Information</li>
+            <li>Nutrition Information</li>
+            <li>Healthy Recipes in English and Kannada</li>
+            <li>Weekly Anganwadi Food Menu</li>
+            <li>Recipe Quantity Calculator</li>
+            <li>Ingredient Measurement Guide</li>
+            <li>Vitamins and Minerals Guide</li>
+            <li>Healthy Food Tips</li>
+            <li>Child Growth Awareness</li>
+        </ul>
+
+        <ul class="kn kannada">
+            <li>ಆಹಾರ ಗುಂಪುಗಳ ಮಾಹಿತಿ</li>
+            <li>ಪೌಷ್ಟಿಕಾಂಶದ ಮಾಹಿತಿ</li>
+            <li>ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು</li>
+            <li>ವಾರದ ಅಂಗನವಾಡಿ ಆಹಾರ ಪಟ್ಟಿ</li>
+            <li>ಅಡುಗೆ ಪದಾರ್ಥಗಳ ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ</li>
+            <li>ಪದಾರ್ಥಗಳ ಅಳತೆಯ ಮಾರ್ಗದರ್ಶಿ</li>
+            <li>ಜೀವಸತ್ವಗಳು ಮತ್ತು ಖನಿಜಗಳ ಮಾರ್ಗದರ್ಶಿ</li>
+            <li>ಆರೋಗ್ಯಕರ ಆಹಾರ ಸಲಹೆಗಳು</li>
+            <li>ಮಕ್ಕಳ ಬೆಳವಣಿಗೆಯ ಅರಿವು</li>
+        </ul>
+
+    </div>
+
+    <!-- WHO CAN USE -->
+
+    <div class="about-box">
+
+        <h2 class="en">👨‍👩‍👧 Who Can Use This Website?</h2>
+        <h2 class="kn kannada">👨‍👩‍👧 ಈ ವೆಬ್‌ಸೈಟ್ ಅನ್ನು ಯಾರು ಬಳಸಬಹುದು?</h2>
+
+        <ul class="en">
+            <li>Anganwadi Workers</li>
+            <li>Parents</li>
+            <li>Caregivers</li>
+            <li>People interested in learning about healthy food habits</li>
+        </ul>
+
+        <ul class="kn kannada">
+            <li>ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಯರು</li>
+            <li>ಪೋಷಕರು</li>
+            <li>ಆರೈಕೆದಾರರು</li>
+            <li>ಆರೋಗ್ಯಕರ ಆಹಾರ ಪದ್ಧತಿಗಳ ಬಗ್ಗೆ ತಿಳಿಯಲು ಆಸಕ್ತಿ ಹೊಂದಿರುವವರು</li>
+        </ul>
+
+        <p class="en">
+            This website provides useful nutrition awareness information for all these users.
+        </p>
+
+        <p class="kn kannada">
+            ಈ ವೆಬ್‌ಸೈಟ್ ಈ ಎಲ್ಲರಿಗೂ ಉಪಯುಕ್ತವಾದ ಪೌಷ್ಟಿಕಾಂಶ ಅರಿವಿನ ಮಾಹಿತಿಯನ್ನು ಒದಗಿಸುತ್ತದೆ.
+        </p>
+
+    </div>
+
+    <!-- OUR MISSION -->
+
+    <div class="about-box">
+
+        <h2 class="en">💚 Our Mission</h2>
+        <h2 class="kn kannada">💚 ನಮ್ಮ ಧ್ಯೇಯ</h2>
+
+        <p class="en">
+            Our mission is to spread awareness about healthy eating habits and make basic nutrition information available in a simple and understandable way.
+            We aim to help Anganwadi workers, parents and caregivers learn about balanced food choices for children.
+        </p>
+
+        <p class="kn kannada">
+            ಆರೋಗ್ಯಕರ ಆಹಾರ ಪದ್ಧತಿಗಳ ಬಗ್ಗೆ ಅರಿವು ಮೂಡಿಸುವುದು ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶದ ಮೂಲಭೂತ ಮಾಹಿತಿಯನ್ನು ಸರಳವಾಗಿ ಒದಗಿಸುವುದು ನಮ್ಮ ಧ್ಯೇಯವಾಗಿದೆ.
+            ಮಕ್ಕಳಿಗೆ ಸಮತೋಲಿತ ಆಹಾರವನ್ನು ಆಯ್ಕೆ ಮಾಡುವ ಬಗ್ಗೆ ಅಂಗನವಾಡಿ ಕಾರ್ಯಕರ್ತೆಯರು, ಪೋಷಕರು ಮತ್ತು ಆರೈಕೆದಾರರಿಗೆ ತಿಳಿಸಲು ನಾವು ಉದ್ದೇಶಿಸಿದ್ದೇವೆ.
+        </p>
+
+    </div>
+
+    <!-- OUR VISION -->
+
+    <div class="about-box">
+
+        <h2 class="en">🌱 Our Vision</h2>
+        <h2 class="kn kannada">🌱 ನಮ್ಮ ದೃಷ್ಟಿಕೋನ</h2>
+
+        <p class="en">
+            Our vision is to encourage a healthier future by improving nutrition awareness among families and communities.
+            We hope to make learning about healthy food simple, useful and accessible to everyone.
+        </p>
+
+        <p class="kn kannada">
+            ಕುಟುಂಬಗಳು ಮತ್ತು ಸಮುದಾಯಗಳಲ್ಲಿ ಪೌಷ್ಟಿಕಾಂಶದ ಅರಿವನ್ನು ಹೆಚ್ಚಿಸುವ ಮೂಲಕ ಆರೋಗ್ಯಕರ ಭವಿಷ್ಯವನ್ನು ನಿರ್ಮಿಸುವುದು ನಮ್ಮ ದೃಷ್ಟಿಕೋನವಾಗಿದೆ.
+            ಆರೋಗ್ಯಕರ ಆಹಾರದ ಬಗ್ಗೆ ಕಲಿಯುವುದನ್ನು ಎಲ್ಲರಿಗೂ ಸರಳ, ಉಪಯುಕ್ತ ಮತ್ತು ಸುಲಭವಾಗಿ ಲಭ್ಯವಾಗುವಂತೆ ಮಾಡುವುದು ನಮ್ಮ ಆಶಯವಾಗಿದೆ.
+        </p>
+
+    </div>
+
+    <!-- WEBSITE HIGHLIGHTS -->
+
+    <div class="about-box">
+
+        <h2 class="en">✨ Website Highlights</h2>
+        <h2 class="kn kannada">✨ ವೆಬ್‌ಸೈಟ್‌ನ ವಿಶೇಷತೆಗಳು</h2>
+
+        <ul class="en">
+            <li>Simple and easy-to-understand information.</li>
+            <li>English and Kannada language support.</li>
+            <li>Useful information about food and nutrients.</li>
+            <li>Healthy recipes with ingredient measurements.</li>
+            <li>Easy-to-use quantity calculation tools.</li>
+            <li>Information arranged in different sections for easy access.</li>
+        </ul>
+
+        <ul class="kn kannada">
+            <li>ಸರಳವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಬಹುದಾದ ಮಾಹಿತಿ.</li>
+            <li>ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ಭಾಷೆಗಳ ಬೆಂಬಲ.</li>
+            <li>ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶಗಳ ಬಗ್ಗೆ ಉಪಯುಕ್ತ ಮಾಹಿತಿ.</li>
+            <li>ಪದಾರ್ಥಗಳ ಅಳತೆಯೊಂದಿಗೆ ಆರೋಗ್ಯಕರ ಅಡುಗೆ ವಿಧಾನಗಳು.</li>
+            <li>ಸುಲಭವಾಗಿ ಬಳಸಬಹುದಾದ ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರದ ಸಾಧನಗಳು.</li>
+            <li>ಸುಲಭವಾಗಿ ಮಾಹಿತಿ ಪಡೆಯಲು ವಿವಿಧ ವಿಭಾಗಗಳ ವ್ಯವಸ್ಥೆ.</li>
+        </ul>
+
+    </div>
+
+    <!-- WHAT MAKES THIS USEFUL -->
+
+    <div class="about-box">
+
+        <h2 class="en">📚 What Makes This Useful?</h2>
+        <h2 class="kn kannada">📚 ಇದರ ಉಪಯೋಗಗಳೇನು?</h2>
+
+        <p class="en">
+            This website brings different nutrition-related topics together in one place.
+            Users can explore food groups, learn about nutrients, understand ingredient measurements, discover recipes and use the quantity calculator.
+            This helps make basic food and nutrition information easier to find and understand.
+        </p>
+
+        <p class="kn kannada">
+            ಈ ವೆಬ್‌ಸೈಟ್ ಪೌಷ್ಟಿಕಾಂಶಕ್ಕೆ ಸಂಬಂಧಿಸಿದ ವಿವಿಧ ವಿಷಯಗಳನ್ನು ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ಒದಗಿಸುತ್ತದೆ.
+            ಬಳಕೆದಾರರು ಆಹಾರ ಗುಂಪುಗಳನ್ನು ತಿಳಿದುಕೊಳ್ಳಬಹುದು, ಪೌಷ್ಟಿಕಾಂಶಗಳ ಬಗ್ಗೆ ಕಲಿಯಬಹುದು, ಪದಾರ್ಥಗಳ ಅಳತೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಬಹುದು, ಅಡುಗೆ ವಿಧಾನಗಳನ್ನು ತಿಳಿದುಕೊಳ್ಳಬಹುದು ಮತ್ತು ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರದ ಸಾಧನವನ್ನು ಬಳಸಬಹುದು.
+            ಇದರಿಂದ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶದ ಮೂಲಭೂತ ಮಾಹಿತಿಯನ್ನು ಸುಲಭವಾಗಿ ಪಡೆಯಲು ಸಹಾಯವಾಗುತ್ತದೆ.
+        </p>
+
+    </div>
+
+    <!-- IMPACT -->
+
+    <div class="about-box">
+
+        <h2 class="en">🌍 Impact</h2>
+        <h2 class="kn kannada">🌍 ಪರಿಣಾಮ</h2>
+
+        <p class="en">
+            This website aims to encourage families and caregivers to learn more about healthy food habits.
+            It can be used as an educational resource to support nutrition awareness and help users make informed food choices.
+        </p>
+
+        <p class="kn kannada">
+            ಕುಟುಂಬಗಳು ಮತ್ತು ಆರೈಕೆದಾರರು ಆರೋಗ್ಯಕರ ಆಹಾರ ಪದ್ಧತಿಗಳ ಬಗ್ಗೆ ಹೆಚ್ಚು ತಿಳಿದುಕೊಳ್ಳಲು ಈ ವೆಬ್‌ಸೈಟ್ ಪ್ರೋತ್ಸಾಹಿಸುತ್ತದೆ.
+            ಪೌಷ್ಟಿಕಾಂಶದ ಅರಿವನ್ನು ಬೆಂಬಲಿಸಲು ಮತ್ತು ತಿಳಿದ ನಿರ್ಧಾರಗಳೊಂದಿಗೆ ಆಹಾರವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಇದು ಶೈಕ್ಷಣಿಕ ಸಂಪನ್ಮೂಲವಾಗಿ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+        </p>
+
+    </div>
+
+    <!-- PURPOSE -->
+
+    <div class="about-box">
+
+        <h2 class="en">🎓 Purpose</h2>
+        <h2 class="kn kannada">🎓 ಉದ್ದೇಶ</h2>
+
+        <p class="en">
+            The main purpose of this website is to make nutrition information easy to understand and access.
+            It uses a simple website format to bring helpful information and tools together for nutrition awareness.
+        </p>
+
+        <p class="kn kannada">
+            ಪೌಷ್ಟಿಕಾಂಶದ ಮಾಹಿತಿಯನ್ನು ಎಲ್ಲರಿಗೂ ಸುಲಭವಾಗಿ ಅರ್ಥವಾಗುವಂತೆ ಮತ್ತು ಸುಲಭವಾಗಿ ಪಡೆಯುವಂತೆ ಮಾಡುವುದು ಈ ವೆಬ್‌ಸೈಟ್‌ನ ಮುಖ್ಯ ಉದ್ದೇಶವಾಗಿದೆ.
+            ಪೌಷ್ಟಿಕಾಂಶದ ಅರಿವಿಗಾಗಿ ಉಪಯುಕ್ತ ಮಾಹಿತಿ ಮತ್ತು ಸಾಧನಗಳನ್ನು ಸರಳ ವೆಬ್‌ಸೈಟ್ ರೂಪದಲ್ಲಿ ಒದಗಿಸಲಾಗಿದೆ.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p class="en">
+        Diet and Nutrition Awareness Tool for Anganwadi Children
+    </p>
+
+    <p class="kn kannada">
+        ಅಂಗನವಾಡಿ ಮಕ್ಕಳಿಗಾಗಿ ಆಹಾರ ಮತ್ತು ಪೌಷ್ಟಿಕಾಂಶ ಅರಿವು ಸಾಧನ
+    </p>
+
+    <p class="en">Healthy Food – Healthy Life 🌿</p>
+    <p class="kn kannada">ಆರೋಗ್ಯಕರ ಆಹಾರ – ಆರೋಗ್ಯಕರ ಜೀವನ 🌿</p>
+
+</footer>
+
+<!-- LANGUAGE SCRIPT -->
+
+<script>
+
+function changeLanguage(language) {
+
+    localStorage.setItem("selectedLanguage", language);
+
+    document.documentElement.lang = language;
+
+    document.body.classList.toggle("kn", language === "kn");
+
+    document.getElementById("englishBtn").classList.toggle(
+        "active", language === "en"
+    );
+
+    document.getElementById("kannadaBtn").classList.toggle(
+        "active", language === "kn"
+    );
+
+    document.getElementById("languageTitle").textContent =
+        language === "en" ? "🌐 Language:" : "🌐 ಭಾಷೆ:";
+
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const savedLanguage =
+        localStorage.getItem("selectedLanguage") || "en";
+
+    changeLanguage(savedLanguage);
+
+});
+
+</script>
+
+</body>
+</html>
